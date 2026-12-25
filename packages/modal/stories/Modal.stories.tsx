@@ -177,7 +177,6 @@ const Modals = ({ component: ModalComponent }): React.ReactElement => {
         </button>
       </ModalComponent>
       {ModalComponent === Modal ? (
-        // @ts-expect-error ModalProvider does not declare `children` (needed since @types/react 18)
         <ModalProvider>
           <ModalComponent
             isOpen={isSecondOpen}

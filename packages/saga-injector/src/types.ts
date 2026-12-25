@@ -1,4 +1,4 @@
-import { CombinedState, Reducer, Store } from 'redux';
+import { Reducer, Store } from 'redux';
 import { SagaMiddleware } from '@redux-saga/core';
 import { Task } from 'redux-saga';
 
@@ -69,5 +69,5 @@ export interface IInjectorStore extends Store {
   injectedSagas: Record<string, IInjectedSaga | undefined>;
   createReducer: (
     injectedReducers?: Record<string, unknown>
-  ) => Reducer<CombinedState<Record<string, unknown>>>;
+  ) => Reducer<Record<string, unknown>>;
 }

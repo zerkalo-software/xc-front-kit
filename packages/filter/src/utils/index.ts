@@ -6,7 +6,8 @@ export * from './mappers';
 export * from './getStyles';
 
 export const reducerDictionary =
-  ($reducer: Reducer, propName: string) => (state: Store, action: Action) => {
+  ($reducer: Reducer<any, any>, propName: string) =>
+  (state: Store, action: Action) => {
     const name = get(action, ['meta', propName]);
 
     if (!name) {

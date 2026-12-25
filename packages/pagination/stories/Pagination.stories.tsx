@@ -5,15 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import { colors } from '@xcritical/theme';
 
-import {
-  IPagination,
-  Pagination as PaginationWithTheme,
-  paginationThemeNamespace,
-} from '../src';
-
-// The types of `withTheme` in styled-components 6.1 lose the component props.
-// Remove this cast after upgrading styled-components.
-const Pagination = PaginationWithTheme as unknown as React.FC<IPagination>;
+import { IPagination, Pagination, paginationThemeNamespace } from '../src';
 
 const theme = {
   [paginationThemeNamespace]: {

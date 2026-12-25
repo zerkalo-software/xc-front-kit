@@ -13,16 +13,9 @@ import Checkbox, {
   CheckboxTheme,
   ICheckboxProps,
   IOption,
-  ISwitchGroupProps,
-  SwitchGroup as SwitchGroupWithTheme,
+  SwitchGroup,
 } from '../src';
 import { Check } from '../src/Icons';
-
-// The types of `withTheme` in styled-components 6.1 lose the component props.
-// Remove this cast after upgrading styled-components.
-const SwitchGroup = SwitchGroupWithTheme as unknown as React.FC<
-  Omit<ISwitchGroupProps, 'theme'> & { classNamePrefix?: string }
->;
 
 const groupOptions = [
   {

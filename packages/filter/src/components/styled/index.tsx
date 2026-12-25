@@ -2,6 +2,8 @@ import styled from 'styled-components';
 
 import { IBlanketProps } from '../../interfaces';
 
+import { themeStyles } from './themeStyles';
+
 export const RootPanel = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -9,7 +11,7 @@ export const RootPanel = styled.div`
   position: relative;
   justify-content: flex-end;
 
-  ${({ theme }) => theme.rootPanel}
+  ${themeStyles('rootPanel')}
 `;
 
 export const TopPanel = styled.div`
@@ -18,11 +20,11 @@ export const TopPanel = styled.div`
   width: 100%;
   justify-content: flex-start;
 
-  ${({ theme }) => theme.topPanel}
+  ${themeStyles('topPanel')}
 `;
 
 export const Prefix = styled.div`
-  ${({ theme }) => theme.prefix}
+  ${themeStyles('prefix')}
 `;
 
 export const SearchInputWrapper = styled.div`
@@ -30,7 +32,7 @@ export const SearchInputWrapper = styled.div`
   margin: 4px 0;
   padding-right: 10px;
 
-  ${({ theme }) => theme.searchInputWrapper}
+  ${themeStyles('searchInputWrapper')}
 `;
 
 export const TopPanelTags = styled.div`
@@ -38,7 +40,7 @@ export const TopPanelTags = styled.div`
   flex-wrap: wrap;
   padding-top: 4px;
 
-  ${({ theme }) => theme.topPanelTags}
+  ${themeStyles('topPanelTags')}
 `;
 
 export const TopPanelButtons = styled.div`
@@ -53,11 +55,11 @@ export const TopPanelButtons = styled.div`
     margin-right: 10px;
   }
 
-  ${({ theme }) => theme.topPanelButtons}
+  ${themeStyles('topPanelButtons')}
 `;
 
 export const Postfix = styled.div`
-  ${({ theme }) => theme.postfix}
+  ${themeStyles('postfix')}
 `;
 
 export const DropdownRoot = styled.div`
@@ -76,5 +78,5 @@ export const Blanket = styled.div<IBlanketProps>`
 `;
 
 export const ValidationError = styled.div`
-  ${({ theme }) => theme.validationError}
+  ${themeStyles('validationError')}
 `;

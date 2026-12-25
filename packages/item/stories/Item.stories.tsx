@@ -10,18 +10,9 @@ import { action } from '@storybook/addon-actions';
 import InlineEdit from '@xcritical/inline-edit';
 import PureInput from '@xcritical/input';
 
-import ItemWithTheme, {
-  IItemProps,
-  ItemGroup,
-  itemThemeNamespace,
-  ItemTheme,
-} from '../src';
+import Item, { ItemGroup, itemThemeNamespace, ItemTheme } from '../src';
 
 import { MasterCardIcon } from './Icons';
-
-// The types of `withTheme` in styled-components 6.1 lose the component props.
-// Remove this cast after upgrading styled-components.
-const Item = ItemWithTheme as unknown as React.FC<Omit<IItemProps, 'theme'>>;
 
 const generateTheme = (
   padding: number,

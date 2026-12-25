@@ -2,17 +2,7 @@ import React, { useCallback, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ThemeProvider } from 'styled-components';
 
-import SwitchWithTheme, {
-  BaseSwitch,
-  ISwitchProps,
-  switchThemeNamespace,
-} from '../src';
-
-// The types of `withTheme` in styled-components 6.1 lose the component props.
-// Remove this cast after upgrading styled-components.
-const Switch = SwitchWithTheme as unknown as React.FC<
-  Omit<ISwitchProps, 'theme'>
->;
+import Switch, { BaseSwitch, switchThemeNamespace } from '../src';
 
 const BasicSwitch: React.FC<BaseSwitch> = ({ theme: innerTheme, ...props }) => {
   const [isChecked, setIsChecked] = useState(false);

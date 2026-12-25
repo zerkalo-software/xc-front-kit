@@ -2,7 +2,7 @@ import React, { FC, useMemo, PropsWithChildren } from 'react';
 
 export interface IMaxZIndexManager {
   MaxZIndexContext: React.Context<number>;
-  Provider: FC;
+  Provider: FC<PropsWithChildren>;
 }
 
 export const getMaxZIndex = (): number | undefined =>

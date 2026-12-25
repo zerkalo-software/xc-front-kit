@@ -213,4 +213,4 @@ const PurePagination: React.FC<IPagination> = ({
   );
 };
 
-export const Pagination = withTheme(PurePagination);
+export const Pagination: React.FC<IPagination> = withTheme(PurePagination);

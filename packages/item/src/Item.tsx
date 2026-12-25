@@ -82,4 +82,6 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
   }
 );
 
-export const Item = withTheme(PureItem);
+export const Item: FunctionComponent<
+  Omit<IItemProps, 'theme'> & Partial<Pick<IItemProps, 'theme'>>
+> = withTheme(PureItem);

@@ -21,7 +21,7 @@ export type FormActionType =
   | typeof XCRITICAL_FORM_SHOW_ERRORS
   | typeof XCRITICAL_FORM_CHANGE;
 
-export interface IFormAction {
+export type IFormAction = {
   type: FormActionType;
   meta: {
     formName: string;
@@ -29,7 +29,7 @@ export interface IFormAction {
     commit?: boolean;
   };
   payload?: any;
-}
+};
 
 export function xcriticalFormPropertyChange<
   TFormModel extends {} = any,

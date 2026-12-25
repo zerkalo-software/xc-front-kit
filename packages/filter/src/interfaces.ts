@@ -27,13 +27,13 @@ export type FilterActionType =
   | typeof FILTERS_SEARCH_UPDATE
   | typeof FILTERS_RESET;
 
-export interface IFilterAction<TPayload = any, T = FilterActionType> {
+export type IFilterAction<TPayload = any, T = FilterActionType> = {
   type: T;
   meta: {
     filterName: string;
   };
   payload: TPayload;
-}
+};
 
 export interface IFilterStore {
   drafts: IStateFilter[];
