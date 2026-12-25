@@ -4,5 +4,4 @@ node_modules/
 config/
 .publish
 dist
-stories_old
 tsup.config.ts
