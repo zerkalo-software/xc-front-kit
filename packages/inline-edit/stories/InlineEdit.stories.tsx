@@ -295,6 +295,20 @@ const InlineEditSelectWithValidation: React.FC<AllType> = ({
   );
 };
 
+const TestIdExample: React.FC = () => {
+  const [value, setValue] = React.useState<string | undefined>('Click to edit');
+
+  return (
+    <InlineEdit
+      data-testid="inline-edit-example"
+      value={value}
+      readView={({ value: readValue }) => <div>{readValue}</div>}
+      editView={Input as React.FC<AllType>}
+      onConfirm={(newValue) => setValue(newValue)}
+    />
+  );
+};
+
 const meta: Meta<typeof InlineEdit> = {
   component: InlineEdit,
 };
@@ -384,4 +398,9 @@ export const ClassNameAndPrefix: Story = {
       />
     </div>
   ),
+};
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <TestIdExample />,
 };

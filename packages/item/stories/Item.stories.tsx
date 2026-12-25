@@ -174,3 +174,13 @@ export const Themed: Story = {
   name: 'Themed',
   render: () => <ThemedItems />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <ItemGroup data-testid="item-group-example">
+      <Item>First item</Item>
+      <Item data-testid="item-own-id">Second item</Item>
+    </ItemGroup>
+  ),
+};

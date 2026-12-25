@@ -501,6 +501,19 @@ const ClassNameAndPrefixExample: React.FC<InputArgs> = (args) => {
   );
 };
 
+const TestIdExample: React.FC = () => {
+  const [value, setValue] = useState('');
+
+  return (
+    <Input
+      data-testid="input-example"
+      placeholder="Enter value"
+      value={value}
+      onChange={setValue}
+    />
+  );
+};
+
 const meta: Meta<typeof Input> = {
   component: Input,
 };
@@ -889,4 +902,9 @@ export const ClassNameAndPrefix: Story = {
   name: 'className & Prefix',
   args: inputArgs,
   render: (args) => <ClassNameAndPrefixExample {...args} />,
+};
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <TestIdExample />,
 };

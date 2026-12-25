@@ -111,6 +111,7 @@ export interface IConditions {
 }
 
 export interface ISelectedFilterComponent {
+  'data-testid'?: string;
   filters?: IFilter[];
   currentFilter?: IFilter;
   filterData?: IStateFilter;
@@ -148,6 +149,7 @@ export interface IMapDispatchFilterTag {
 }
 
 export interface ITagProps extends ITagContainerProps, IMapDispatchFilterTag {
+  'data-testid'?: string;
   filterTheme: IFilterTheme;
   disabled: boolean;
   isAutoSelectFirstCondition: boolean;
@@ -157,6 +159,7 @@ export interface ITagProps extends ITagContainerProps, IMapDispatchFilterTag {
 }
 
 export interface ITagConditionProps {
+  'data-testid'?: string;
   tagConditionsRef: MutableRefObject<null | HTMLDivElement>;
   currentFilterState: IStateFilter;
   filterSetting?: IFilter;
@@ -174,6 +177,7 @@ export interface IFilterContainerProps {
 }
 
 export interface IFilterProps {
+  'data-testid'?: string;
   className?: string;
   classNamePrefix?: string;
   filters: IFilter[];
@@ -210,6 +214,7 @@ export interface IFilterComponentProps
 }
 
 export interface IMoreButtonWithFilterSelectorProps extends PropsWithChildren {
+  'data-testid'?: string;
   selectedFilters: IStateFilter[];
   filters: IFilter[];
   disabled: boolean;
@@ -221,6 +226,7 @@ export interface IMoreButtonWithFilterSelectorProps extends PropsWithChildren {
 }
 
 export interface IDropdownProps {
+  'data-testid'?: string;
   target: React.ReactNode;
   children: React.ReactNode;
   isOpen: boolean;

@@ -19,6 +19,7 @@ export interface INotificationTheme extends IToast {
 }
 
 export interface INotification extends Omit<ToastContainerProps, 'theme'> {
+  'data-testid'?: string;
   theme?: {
     [namespace: string]: INotificationTheme;
   };

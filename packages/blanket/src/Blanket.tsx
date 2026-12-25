@@ -11,12 +11,14 @@ export const PureBlanket: React.FC<IBlanketProps> = ({
   zIndex,
   onBlanketClicked = () => {},
   className,
+  'data-testid': dataTestId,
 }) => {
   const onClick = canClickThrough ? undefined : onBlanketClicked;
 
   return (
     <Root
       className={className}
+      data-testid={dataTestId}
       theme={theme}
       canClickThrough={canClickThrough}
       isTinted={isTinted}

@@ -41,6 +41,7 @@ export const Tag: React.FC<ITagProps> = ({
   onApply,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const [validationErrors, setValidationErrors] = useState({});
   const [isOpen, setIsOpen] = useState(() => {
@@ -153,6 +154,7 @@ export const Tag: React.FC<ITagProps> = ({
 
   return (
     <Dropdown
+      data-testid={dataTestId}
       isOpen={isOpen}
       onClose={onCloseDropdown}
       className={`${className} ${classNamePrefix}`}
@@ -164,12 +166,14 @@ export const Tag: React.FC<ITagProps> = ({
               {isOpen ? <ChevronUp /> : <ChevronDown />}
               <RemoveButton
                 onClick={onTagRemove}
-                className={`${classNamePrefix}__remove`}>
+                className={`${classNamePrefix}__remove`}
+                data-testid={dataTestId && `${dataTestId}__remove`}>
                 <Remove />
               </RemoveButton>
             </>
           }
           className={`${classNamePrefix}__dropdown`}
+          data-testid={dataTestId && `${dataTestId}__button`}
           appearance="filter-tag"
           selected={isOpen}
           disabled={disabled}
@@ -179,11 +183,13 @@ export const Tag: React.FC<ITagProps> = ({
       }>
       <TagConditions
         ref={tagConditionsRef}
-        className={`${classNamePrefix}__conditions`}>
-        {conditions.map((condition) => (
+        className={`${classNamePrefix}__conditions`}
+        data-testid={dataTestId && `${dataTestId}__conditions`}>
+        {conditions.map((condition, index) => (
           <TagCondition
             className={`${classNamePrefix}__condition ${classNamePrefix}__condition_${condition.key}`}
             classNamePrefix={`${classNamePrefix}-condition`}
+            data-testid={dataTestId && `${dataTestId}__condition-${index}`}
             key={condition.key}
             tagConditionsRef={tagConditionsRef}
             currentFilterState={condition}
@@ -200,6 +206,7 @@ export const Tag: React.FC<ITagProps> = ({
             <Button
               className={`${classNamePrefix}__add-condition`}
               appearance="filter-tag-add-condition"
+              data-testid={dataTestId && `${dataTestId}__add-condition`}
               onClick={onTagAddCondition}>
               Add condition
             </Button>
@@ -208,6 +215,7 @@ export const Tag: React.FC<ITagProps> = ({
             <Button
               className={`${classNamePrefix}__add-condition`}
               appearance="filter-tag-remove"
+              data-testid={dataTestId && `${dataTestId}__remove-filter`}
               baseAppearance="link"
               onClick={onTagRemove}>
               Remove
@@ -215,6 +223,7 @@ export const Tag: React.FC<ITagProps> = ({
 
             <Button
               className={`${classNamePrefix}__apply`}
+              data-testid={dataTestId && `${dataTestId}__apply`}
               appearance="filter-tag-apply"
               baseAppearance="primary"
               onClick={onTagApply}>

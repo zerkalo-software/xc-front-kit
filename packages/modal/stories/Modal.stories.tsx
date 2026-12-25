@@ -282,6 +282,49 @@ const DefaultModal: React.FC<
   </Provider>
 );
 
+const TestIdExample: React.FC = () => {
+  const [opened, setOpened] = useState<'modal' | 'portal' | null>(null);
+  const handleClose = useCallback(() => setOpened(null), []);
+
+  return (
+    <>
+      <button type="button" onClick={() => setOpened('modal')}>
+        Open Modal
+      </button>
+      <button type="button" onClick={() => setOpened('portal')}>
+        Open ModalPortal
+      </button>
+      <button
+        type="button"
+        onClick={() => store.dispatch(xcriticalModalOpen('withTestId'))}>
+        Open ConnectedModal
+      </button>
+      <Modal
+        data-testid="modal-example"
+        name="testIdModal"
+        title="Modal"
+        isOpen={opened === 'modal'}
+        onModalCancel={handleClose}>
+        Content
+      </Modal>
+      <ModalPortal
+        data-testid="modal-portal-example"
+        name="testIdModalPortal"
+        title="ModalPortal"
+        isOpen={opened === 'portal'}
+        onModalCancel={handleClose}>
+        Content
+      </ModalPortal>
+      <ConnectedModal
+        data-testid="connected-modal-example"
+        name="withTestId"
+        title="ConnectedModal">
+        Content
+      </ConnectedModal>
+    </>
+  );
+};
+
 const meta: Meta<ModalSizeArgs> = {
   title: 'modal/stories/Modal',
 };
@@ -384,5 +427,14 @@ export const ClassNameAndPrefix: Story = {
       className="at-modal-root"
       classNamePrefix="at-modal"
     />
+  ),
+};
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <Provider store={store}>
+      <TestIdExample />
+    </Provider>
   ),
 };

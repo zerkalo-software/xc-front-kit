@@ -5,6 +5,8 @@ import { CSSObject } from 'styled-components';
 
 import { ChevronDown, ChevronUp } from '../Icons';
 
+import { withTestId } from './withTestId';
+
 const DropdownIndicator = function <
   Option = unknown,
   IsMulti extends boolean = boolean,
@@ -45,4 +47,4 @@ const DropdownIndicator = function <
   );
 };
 
-export default DropdownIndicator;
+export default withTestId(DropdownIndicator, () => '__dropdown');

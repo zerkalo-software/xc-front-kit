@@ -20,6 +20,7 @@ import {
   ClearIndicator,
   MultiValueRemove,
   MenuList,
+  componentsWithTestId,
   getFormatOptionLabel,
 } from './styled';
 import { themeConverter } from './utils';
@@ -90,6 +91,7 @@ export const PureSelect = function <
   );
 
   const _components: SelectComponentsConfig<Option, IsMulti, Group> = {
+    ...componentsWithTestId,
     DropdownIndicator,
     ClearIndicator,
     MultiValueRemove,

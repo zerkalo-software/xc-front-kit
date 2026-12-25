@@ -8,12 +8,14 @@ export interface IFormProps
   name: string;
   namespace?: string;
   className?: string;
+  'data-testid'?: string;
 }
 
 export interface IFormContext {
   formName: string;
   fields: string[];
   namespace?: string;
+  formTestId?: string;
 }
 
 export interface IFormFieldState {
@@ -48,6 +50,8 @@ export type FormFieldProps<TComponentProps> = Omit<
   component: React.ComponentType<TComponentProps & IFormFieldComponentProps>;
   name: string;
   innerRef?: React.Ref<ElementRef<TComponentProps>>;
+  /** Passed to `component`, which has to set it on its own element. */
+  'data-testid'?: string;
   onChange?: IFormFieldComponentProps['onChange'];
 };
 

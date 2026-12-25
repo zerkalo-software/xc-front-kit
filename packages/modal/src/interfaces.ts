@@ -43,6 +43,7 @@ export interface IIconCloseProps {
 }
 export interface IModalOwnProps {
   name: string;
+  'data-testid'?: string;
   title: any;
   children: any;
   iconClose?: React.ReactElement<IIconCloseProps>;

@@ -595,3 +595,8 @@ export const ClassNameAndPrefix: Story = {
     </ThemeProvider>
   ),
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <Button data-testid="button-example">Button</Button>,
+};

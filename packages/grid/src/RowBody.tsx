@@ -19,6 +19,7 @@ type CellContentProps = {
   enableSelect: boolean;
   rowHeight?: number;
   disableVirtualization?: boolean;
+  dataTestId?: string;
   onSelect: (
     row: RowTable<IItem>,
     e: React.MouseEvent<HTMLTableRowElement>
@@ -50,6 +51,7 @@ export const RowBody = React.memo(
     rowVirtualizer,
     autoFitLastColumn,
     disableVirtualization,
+    dataTestId,
   }: CellContentProps) => {
     const { left, center, right } = useMemo(
       () =>
@@ -98,6 +100,7 @@ export const RowBody = React.memo(
         ref={(node) => rowVirtualizer?.measureElement(node)} // measure dynamic row height
         key={row.id}
         className={className}
+        data-testid={dataTestId && `${dataTestId}__row-${row.id}`}
         onClick={onClickHandler}
         rowHeight={rowHeight}
         selected={selected}
@@ -107,6 +110,7 @@ export const RowBody = React.memo(
         translateY={vr.start}>
         {left.map((cell) => (
           <CellContent
+            dataTestId={dataTestId}
             vr={vr}
             rowHeight={rowHeight}
             onClick={onClick}
@@ -127,6 +131,7 @@ export const RowBody = React.memo(
 
           return (
             <CellContent
+              dataTestId={dataTestId}
               vr={vr}
               rowHeight={rowHeight}
               onClick={onClick}
@@ -142,6 +147,7 @@ export const RowBody = React.memo(
         <td style={styleRight} />
         {right.map((cell) => (
           <CellContent
+            dataTestId={dataTestId}
             vr={vr}
             onClick={onClick}
             key={cell.id}

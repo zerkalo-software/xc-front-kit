@@ -125,3 +125,15 @@ export const Themed: Story = {
   name: 'Themed',
   render: () => <ThemedNotification />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <>
+      <Notification data-testid="notification-example" />
+      <StyledButton onClick={() => notify('Notification')}>
+        Show Notification
+      </StyledButton>
+    </>
+  ),
+};

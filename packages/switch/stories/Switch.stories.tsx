@@ -143,3 +143,14 @@ export const ClassNameAndPrefix: Story = {
     />
   ),
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <BasicSwitch
+      theme={emptyTheme}
+      label="Switch"
+      data-testid="switch-example"
+    />
+  ),
+};

@@ -35,6 +35,7 @@ export const Popover: React.FC<IPopover> = memo(
     className,
     classNamePrefix,
     onOutsideClick,
+    'data-testid': dataTestId,
   }) => {
     const popoverTargetRef = useRef<any>(undefined);
     const popoverContentRef = useRef<any>(undefined);
@@ -234,6 +235,7 @@ export const Popover: React.FC<IPopover> = memo(
           return (
             <PopoverWrapper
               className={className && `${className}__wrapper`}
+              data-testid={dataTestId}
               theme={theme}
               appearance={appearance}
               baseAppearance={baseAppearance}
@@ -248,6 +250,7 @@ export const Popover: React.FC<IPopover> = memo(
               {popperProps.visible && (
                 <Content
                   className={classNamePrefix && `${classNamePrefix}__content`}
+                  data-testid={dataTestId && `${dataTestId}__content`}
                   ref={(node) => {
                     const { contentRef } = popperProps;
 
@@ -268,6 +271,7 @@ export const Popover: React.FC<IPopover> = memo(
                   {withArrow && (
                     <Arrow
                       className={classNamePrefix && `${classNamePrefix}__arrow`}
+                      data-testid={dataTestId && `${dataTestId}__arrow`}
                       x-arrow=""
                       style={popperProps.arrowStyles}
                       data-arrow-position={popperProps.position}

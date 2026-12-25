@@ -281,3 +281,16 @@ export const DynamicContentSize: Story = {
   name: 'Reposition when content size change',
   render: () => <DynamicContentPopover />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <Popover
+      data-testid="popover-example"
+      position="bottom center"
+      visible
+      content={popoverContent}>
+      <ComponentWithPopover>Bottom Center</ComponentWithPopover>
+    </Popover>
+  ),
+};

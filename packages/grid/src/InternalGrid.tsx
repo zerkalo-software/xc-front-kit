@@ -85,6 +85,7 @@ export const InternalGrid: React.FC<IInternalGridProps> = ({
   name,
   className,
   disableVirtualization = false,
+  'data-testid': dataTestId,
 }) => {
   const $className = classNames('xcritical-grid', className);
 
@@ -375,6 +376,7 @@ export const InternalGrid: React.FC<IInternalGridProps> = ({
         $height={height}
         theme={theme}
         className={$className}
+        data-testid={dataTestId}
         ref={tableContainerRef}>
         {/* Even though we're still using sematic table tags, we must use CSS grid and flexbox for dynamic row heights */}
         <HiddenFocusElement
@@ -385,8 +387,10 @@ export const InternalGrid: React.FC<IInternalGridProps> = ({
         <table
           style={{ display: 'grid', ...virtualPaddingVars, ...colSizes }}
           data-table-name={name}
-          className="xcritical-grid__table">
+          className="xcritical-grid__table"
+          data-testid={dataTestId && `${dataTestId}__table`}>
           <HeaderWrapper
+            dataTestId={dataTestId}
             columnOrder={columnOrder}
             vcs={virtualColumns}
             table={table}
@@ -406,6 +410,7 @@ export const InternalGrid: React.FC<IInternalGridProps> = ({
 
               return (
                 <RowBody
+                  dataTestId={dataTestId}
                   autoFitLastColumn={autoFitLastColumn}
                   row={row}
                   onSelect={$onSelect}

@@ -336,3 +336,23 @@ export const KeepInputValue: Story = {
   name: 'Save input value and open after select value',
   render: () => <KeepInputValueSelect />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <>
+      <Select
+        data-testid="select-example"
+        isClearable
+        isSearchable
+        options={options}
+      />
+      <Select
+        data-testid="multi-select-example"
+        isMulti
+        defaultValue={[options3[0]]}
+        options={options3}
+      />
+    </>
+  ),
+};

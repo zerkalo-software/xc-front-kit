@@ -266,6 +266,31 @@ const BasicSwitchGroup = ({
   );
 };
 
+const TestIdExample: React.FC = () => {
+  const [isChecked, setIsChecked] = React.useState(false);
+  const [values, setValues] = React.useState<(string | number)[]>([
+    groupOptions[0].value,
+  ]);
+
+  return (
+    <>
+      <Checkbox
+        data-testid="checkbox-example"
+        label="Checkbox"
+        checked={isChecked}
+        onChange={setIsChecked}
+      />
+      <SwitchGroup
+        data-testid="switch-group-example"
+        type="checkbox"
+        options={groupOptions}
+        values={values}
+        onChange={setValues}
+      />
+    </>
+  );
+};
+
 const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
 };
@@ -421,4 +446,9 @@ export const Themed: Story = {
       />
     </div>
   ),
+};
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <TestIdExample />,
 };

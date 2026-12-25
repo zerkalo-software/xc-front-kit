@@ -10,6 +10,7 @@ export const PureForm: React.FC<IFormProps> = ({
   children,
   namespace,
   className,
+  'data-testid': dataTestId,
   ...otherProps
 }) => {
   const fieldNames: string[] = [];
@@ -44,8 +45,18 @@ export const PureForm: React.FC<IFormProps> = ({
   }, [children, findChildPropName]);
 
   return (
-    <form className={$className} name={name} {...otherProps}>
-      <FormProvider value={{ formName: name, fields: fieldNames, namespace }}>
+    <form
+      className={$className}
+      name={name}
+      data-testid={dataTestId}
+      {...otherProps}>
+      <FormProvider
+        value={{
+          formName: name,
+          fields: fieldNames,
+          namespace,
+          formTestId: dataTestId,
+        }}>
         {children}
       </FormProvider>
     </form>

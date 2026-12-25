@@ -49,7 +49,8 @@ export const addRootElement = (rootElem: HTMLElement) => {
 export const usePortal = (
   id: string,
   zIndex: number | string = 0,
-  className?: string
+  className?: string,
+  dataTestId?: string
 ) => {
   const rootElemRef: MutableRefObject<Maybe<HTMLElement>> = useRef(null);
 
@@ -80,6 +81,16 @@ export const usePortal = (
       }
     };
   }, [id, zIndex]);
+
+  // Portals with the same id share the parent element,
+  // so the test id goes on the element that belongs only to this portal.
+  useEffect(() => {
+    if (dataTestId === undefined) {
+      rootElemRef.current?.removeAttribute('data-testid');
+    } else {
+      rootElemRef.current?.setAttribute('data-testid', dataTestId);
+    }
+  }, [dataTestId]);
 
   /**
    * It's important we evaluate this lazily:

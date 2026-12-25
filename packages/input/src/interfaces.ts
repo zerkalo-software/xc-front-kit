@@ -27,6 +27,7 @@ type HtmlAttributes = Pick<
 >;
 
 export interface IBaseItemProps {
+  'data-testid'?: string;
   prefix?: React.ReactNode;
   postfix?: React.ReactNode;
   invalid?: boolean;

@@ -131,3 +131,13 @@ export const Themed: Story = {
     </ThemeProvider>
   ),
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <ButtonGroup data-testid="button-group-example">
+      <Button>1</Button>
+      <Button data-testid="button-group-own-id">2</Button>
+    </ButtonGroup>
+  ),
+};

@@ -158,3 +158,31 @@ export const SimpleForm: Story = {
   name: 'Simple Form',
   render: () => <SimpleFormExample />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <Form name="withTestId" data-testid="form-example">
+      <FormField
+        name="firstName"
+        component={FormInput}
+        type="text"
+        placeholder="First Name"
+      />
+      <FormField
+        data-testid="form-field-own-id"
+        name="lastName"
+        component={FormInput}
+        type="text"
+        placeholder="Last Name"
+      />
+      <FormField name="sex" component={RadioInput} type="radio" value="male" />
+      <FormField
+        name="sex"
+        component={RadioInput}
+        type="radio"
+        value="female"
+      />
+    </Form>
+  ),
+};

@@ -257,3 +257,14 @@ export const ExternalFilter: Story = {
   name: 'External Filter',
   render: () => <ExternalFilterContainer />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <CompactFilter
+      data-testid="compact-filter-example"
+      name="withTestId"
+      filters={simpleData}
+    />
+  ),
+};

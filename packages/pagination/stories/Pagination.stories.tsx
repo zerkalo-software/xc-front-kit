@@ -143,3 +143,10 @@ export const WithShowTotals: Story = {
   name: 'With showTotals',
   render: () => <StatefulPagination showTotals total={270} />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <StatefulPagination data-testid="pagination-example" total={200} />
+  ),
+};

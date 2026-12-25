@@ -343,3 +343,12 @@ export const WithCallback: Story = {
   name: 'With callback(save to sessionStorage)',
   render: () => <SessionStorageSidebar />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <ThemeProvider theme={theme}>
+      <Sidebar data-testid="sidebar-example">{list(100)}</Sidebar>
+    </ThemeProvider>
+  ),
+};

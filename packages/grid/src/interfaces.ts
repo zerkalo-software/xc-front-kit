@@ -61,6 +61,7 @@ export interface ITotals {
 export interface IGridBaseProps {
   // props
   name?: string;
+  'data-testid'?: string;
   className?: string;
   items: IItem[];
   columns: IColumn[];
@@ -129,6 +130,7 @@ export interface IMappedItem extends IItem {
 }
 
 export interface IHeaderCellWrapper {
+  dataTestId?: string;
   header: RTHeader<object, unknown>;
   theme: IGridTheme;
   autoFitLastColumn: boolean;
@@ -137,6 +139,7 @@ export interface IHeaderCellWrapper {
 }
 
 export interface IHeaderWrapper {
+  dataTestId?: string;
   table: Table<IItem>;
   theme: IGridTheme;
   shouldChangeColumnsWidth: boolean;

@@ -54,6 +54,7 @@ export interface ISpacing {
 }
 
 export interface IOnlyButtonProps {
+  'data-testid'?: string;
   prefix?: React.ReactNode;
   postfix?: React.ReactNode;
   shouldAllowMultiline?: boolean;
@@ -87,6 +88,7 @@ export interface IStyledButtonProps extends IButtonProps {
 export type ButtonGroupTheme = ITheme<CSSObject>;
 
 export interface IButtonGroup {
+  'data-testid'?: string;
   theme?: IThemeNamespace<ButtonGroupTheme>;
   className?: string;
 }

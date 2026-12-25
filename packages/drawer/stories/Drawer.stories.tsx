@@ -204,6 +204,27 @@ const DrawerWithPrevWidth: React.FC<DrawerArgs> = ({
   );
 };
 
+const TestIdExample: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <Drawer
+        data-testid="drawer-example"
+        title="This is Drawer"
+        maxWidth={400}
+        withCloseButton
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}>
+        Content
+      </Drawer>
+      <button type="button" onClick={() => setIsOpen(true)}>
+        Open Drawer
+      </button>
+    </>
+  );
+};
+
 const meta: Meta<DrawerArgs> = {
   title: 'drawer/stories/Drawer',
   args: {
@@ -242,4 +263,9 @@ export const Themed: Story = {
 export const OpenWithPrevWidth: Story = {
   name: 'Open with prev width',
   render: (args) => <DrawerWithPrevWidth {...args} />,
+};
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <TestIdExample />,
 };

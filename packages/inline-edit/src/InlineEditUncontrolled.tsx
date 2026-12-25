@@ -42,6 +42,7 @@ export const InlineEditUncontrolled = function <TFieldValue>({
   className,
   classNamePrefix,
   closeOnOutsideClick,
+  'data-testid': dataTestId,
 }: IInlineEditUncontrolledProps<TFieldValue>): React.ReactElement<
   IInlineEditUncontrolledProps<TFieldValue>
 > {
@@ -123,12 +124,14 @@ export const InlineEditUncontrolled = function <TFieldValue>({
     <ContentWrapper
       ref={contentRef}
       className={className}
+      data-testid={dataTestId}
       appearance={appearance}
       baseAppearance={baseAppearance}>
       {isEditing ? (
         <>
           <EditView
             className={classNamePrefix && `${classNamePrefix}__edit-view`}
+            data-testid={dataTestId && `${dataTestId}__edit-view`}
             {...editViewProps}
             value={value}
             onChange={handleEditValueChange}
@@ -137,11 +140,15 @@ export const InlineEditUncontrolled = function <TFieldValue>({
           />
           <ButtonsWrapper
             className={classNamePrefix && `${classNamePrefix}__buttons-wrapper`}
+            data-testid={dataTestId && `${dataTestId}__buttons-wrapper`}
             appearance={appearance}
             baseAppearance={baseAppearance}>
             <ButtonWrapper
               className={
                 classNamePrefix && `${classNamePrefix}__button-wrapper`
+              }
+              data-testid={
+                dataTestId && `${dataTestId}__button-wrapper-confirm`
               }
               appearance={appearance}
               baseAppearance={baseAppearance}>
@@ -149,6 +156,7 @@ export const InlineEditUncontrolled = function <TFieldValue>({
                 className={
                   classNamePrefix && `${classNamePrefix}__button-confirm`
                 }
+                data-testid={dataTestId && `${dataTestId}__button-confirm`}
                 appearance={appearance}
                 baseAppearance={baseAppearance}
                 ref={confirmButtonRef}
@@ -172,12 +180,14 @@ export const InlineEditUncontrolled = function <TFieldValue>({
               className={
                 classNamePrefix && `${classNamePrefix}__button-wrapper`
               }
+              data-testid={dataTestId && `${dataTestId}__button-wrapper-cancel`}
               appearance={appearance}
               baseAppearance={baseAppearance}>
               <Button
                 className={
                   classNamePrefix && `${classNamePrefix}__button-cancel`
                 }
+                data-testid={dataTestId && `${dataTestId}__button-cancel`}
                 appearance={appearance}
                 baseAppearance={baseAppearance}
                 ref={cancelButtonRef}
@@ -201,9 +211,11 @@ export const InlineEditUncontrolled = function <TFieldValue>({
         </>
       ) : (
         <ReadViewWrapper
-          className={classNamePrefix && `${classNamePrefix}__wrapper`}>
+          className={classNamePrefix && `${classNamePrefix}__wrapper`}
+          data-testid={dataTestId && `${dataTestId}__wrapper`}>
           <EditButton
             className={classNamePrefix && `${classNamePrefix}__button-edit`}
+            data-testid={dataTestId && `${dataTestId}__button-edit`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             onClick={onEditRequested}
@@ -211,6 +223,7 @@ export const InlineEditUncontrolled = function <TFieldValue>({
           />
           <ReadViewContentWrapper
             className={classNamePrefix && `${classNamePrefix}__content-wrapper`}
+            data-testid={dataTestId && `${dataTestId}__content-wrapper`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             readViewFitContainerWidth={readViewFitContainerWidth}
