@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const SearchIcon = ({ className }) => (
+export const SearchIcon = ({ className }: { className?: string }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" className={className}>
     <path
       fill="#000000"
@@ -9,7 +9,7 @@ export const SearchIcon = ({ className }) => (
   </svg>
 );
 
-export const ErrorIcon = ({ className }) => (
+export const ErrorIcon = ({ className }: { className?: string }) => (
   <svg width="24" height="24" viewBox="0 0 24 24" className={className}>
     <path
       fill="#000000"

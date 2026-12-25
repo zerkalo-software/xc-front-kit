@@ -1,11 +1,18 @@
 import React, { useCallback, useState } from 'react';
-import { storiesOf } from '@storybook/react';
-import { boolean, withKnobs, text, select } from '@storybook/addon-knobs';
+import type { Meta, StoryObj } from '@storybook/react';
 import { ThemeProvider } from 'styled-components';
 
-import { Switch } from '../src/Switch';
-import { BaseSwitch } from '../src/interfaces';
-import { switchThemeNamespace } from '../src/theme';
+import SwitchWithTheme, {
+  BaseSwitch,
+  ISwitchProps,
+  switchThemeNamespace,
+} from '../src';
+
+// The types of `withTheme` in styled-components 6.1 lose the component props.
+// Remove this cast after upgrading styled-components.
+const Switch = SwitchWithTheme as unknown as React.FC<
+  Omit<ISwitchProps, 'theme'>
+>;
 
 const BasicSwitch: React.FC<BaseSwitch> = ({ theme: innerTheme, ...props }) => {
   const [isChecked, setIsChecked] = useState(false);
@@ -88,50 +95,61 @@ const theme = {
   },
 };
 
-storiesOf('Switch', module)
-  .addDecorator(withKnobs)
-  .add('Basic', () => (
-    <BasicSwitch
-      theme={emptyTheme}
-      disabled={boolean('Disabled', false)}
-      label={text('Label', 'Test Label')}
-      labelPosition={select('Label position', ['left', 'right'], 'right')}
-    />
-  ))
-  .add('With Custom Theme', () => (
+type SwitchArgs = Pick<BaseSwitch, 'disabled' | 'label' | 'labelPosition'>;
+
+const meta: Meta<SwitchArgs> = {
+  title: 'switch/stories/Switch',
+  args: {
+    disabled: false,
+    label: 'Test Label',
+    labelPosition: 'right',
+  },
+  argTypes: {
+    labelPosition: { control: 'select', options: ['left', 'right'] },
+  },
+};
+
+export default meta;
+type Story = StoryObj<SwitchArgs>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  render: (args) => <BasicSwitch theme={emptyTheme} {...args} />,
+};
+
+export const WithCustomTheme: Story = {
+  name: 'With Custom Theme',
+  render: (args) => (
     <>
       <BasicSwitch
         theme={{ [switchThemeNamespace]: theme }}
         appearance="customTheme"
-        disabled={boolean('Disabled', false)}
-        label={text('Label', 'Test Label')}
-        labelPosition={select('Label position', ['left', 'right'], 'right')}
+        {...args}
       />
       <br />
       <BasicSwitch
         theme={{ [switchThemeNamespace]: theme }}
         appearance="mini"
-        disabled={boolean('Disabled', false)}
-        label={text('Label', 'Test Label')}
-        labelPosition={select('Label position', ['left', 'right'], 'right')}
+        {...args}
       />
       <br />
       <BasicSwitch
         theme={{ [switchThemeNamespace]: theme }}
         appearance="myAccount"
-        disabled={boolean('Disabled', false)}
-        label={text('Label', 'Test Label')}
-        labelPosition={select('Label position', ['left', 'right'], 'right')}
+        {...args}
       />
     </>
-  ))
-  .add('className & Prefix', () => (
+  ),
+};
+
+export const ClassNameAndPrefix: Story = {
+  name: 'className & Prefix',
+  render: (args) => (
     <BasicSwitch
       theme={emptyTheme}
-      disabled={boolean('Disabled', false)}
-      label={text('Label', 'Test Label')}
-      labelPosition={select('Label position', ['left', 'right'], 'right')}
+      {...args}
       className="at-switch-root"
       classNamePrefix="at-switch"
     />
-  ));
+  ),
+};

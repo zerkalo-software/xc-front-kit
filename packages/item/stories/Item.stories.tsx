@@ -2,7 +2,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable import/no-extraneous-dependencies */
 import * as React from 'react';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { ThemeProvider } from 'styled-components';
 import { darken, mix } from 'polished';
 import { action } from '@storybook/addon-actions';
@@ -10,10 +10,18 @@ import { action } from '@storybook/addon-actions';
 import InlineEdit from '@xcritical/inline-edit';
 import PureInput from '@xcritical/input';
 
-import Item, { ItemGroup, itemThemeNamespace } from '../src';
-import { ItemTheme } from '../src/interfaces';
+import ItemWithTheme, {
+  IItemProps,
+  ItemGroup,
+  itemThemeNamespace,
+  ItemTheme,
+} from '../src';
 
 import { MasterCardIcon } from './Icons';
+
+// The types of `withTheme` in styled-components 6.1 lose the component props.
+// Remove this cast after upgrading styled-components.
+const Item = ItemWithTheme as unknown as React.FC<Omit<IItemProps, 'theme'>>;
 
 const generateTheme = (
   padding: number,
@@ -82,8 +90,66 @@ const generateTheme = (
 
 const theme = generateTheme(0, '#575857', '#A7A7A7', '#E6E5E9', '#4D4D4D');
 
-storiesOf('Item', module)
-  .add('Basic', () => (
+const ThemedItems: React.FC = () => {
+  const [value, setValue] = React.useState('');
+
+  const getReadView = React.useCallback(
+    () => <div>{value || 'Click to enter value'}</div>,
+    [value]
+  );
+
+  const getEditView = React.useCallback(
+    (fieldProps) => <PureInput {...fieldProps} autoFocus shouldFitContainer />,
+    []
+  );
+
+  const handleConfirm = React.useCallback((v: string) => {
+    setValue(v);
+  }, []);
+
+  return (
+    <ThemeProvider theme={{ [itemThemeNamespace]: theme }}>
+      <div>
+        <ItemGroup divided appearance="myaccount">
+          <Item prefix={<MasterCardIcon />}>This is just a standard item</Item>
+          <Item prefix={<MasterCardIcon />} postfix={<MasterCardIcon />}>
+            This is just a standard item
+          </Item>
+          <Item>This is just a standard item</Item>
+        </ItemGroup>
+        <ItemGroup appearance="myaccount">
+          <Item>This is just a standard item</Item>
+          <Item disabled>This is just a standard item</Item>
+          <Item selected disabled>
+            This is just a standard item
+          </Item>
+          <Item prefix={<MasterCardIcon />} postfix={<MasterCardIcon />} isRTL>
+            This is just a standard item with RTL
+          </Item>
+        </ItemGroup>
+      </div>
+      <Item>
+        <InlineEdit
+          value={value}
+          readView={getReadView}
+          editView={getEditView}
+          onConfirm={handleConfirm}
+        />
+      </Item>
+    </ThemeProvider>
+  );
+};
+
+const meta: Meta<typeof Item> = {
+  component: Item,
+};
+
+export default meta;
+type Story = StoryObj<typeof Item>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  render: () => (
     <div>
       <ItemGroup divided className="at-item-group">
         <Item
@@ -110,60 +176,10 @@ storiesOf('Item', module)
         <Item>This is just a standard item</Item>
       </ItemGroup>
     </div>
-  ))
-  .add('Themed', () => {
-    const [value, setValue] = React.useState('');
+  ),
+};
 
-    const getReadView = React.useCallback(
-      () => <div>{value || 'Click to enter value'}</div>,
-      [value]
-    );
-
-    const getEditView = React.useCallback(
-      (fieldProps) => (
-        <PureInput {...fieldProps} autoFocus shouldFitContainer />
-      ),
-      []
-    );
-
-    const handleConfirm = React.useCallback((v: string) => {
-      setValue(v);
-    }, []);
-
-    return (
-      <ThemeProvider theme={{ [itemThemeNamespace]: theme }}>
-        <div>
-          <ItemGroup divided appearance="myaccount">
-            <Item prefix={<MasterCardIcon />}>
-              This is just a standard item
-            </Item>
-            <Item prefix={<MasterCardIcon />} postfix={<MasterCardIcon />}>
-              This is just a standard item
-            </Item>
-            <Item>This is just a standard item</Item>
-          </ItemGroup>
-          <ItemGroup appearance="myaccount">
-            <Item>This is just a standard item</Item>
-            <Item disabled>This is just a standard item</Item>
-            <Item selected disabled>
-              This is just a standard item
-            </Item>
-            <Item
-              prefix={<MasterCardIcon />}
-              postfix={<MasterCardIcon />}
-              isRTL>
-              This is just a standard item with RTL
-            </Item>
-          </ItemGroup>
-        </div>
-        <Item>
-          <InlineEdit
-            value={value}
-            readView={getReadView}
-            editView={getEditView}
-            onConfirm={handleConfirm}
-          />
-        </Item>
-      </ThemeProvider>
-    );
-  });
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => <ThemedItems />,
+};

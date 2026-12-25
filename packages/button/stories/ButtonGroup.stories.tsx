@@ -1,7 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import React, { forwardRef, RefObject } from 'react';
+import React, { AnchorHTMLAttributes, forwardRef } from 'react';
 import styled, { ThemeProvider } from 'styled-components';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { Link, MemoryRouter } from 'react-router-dom';
 
 import { colors } from '@xcritical/theme';
@@ -48,15 +48,36 @@ const Wrapper = styled.div`
   margin-bottom: 15px;
 `;
 
-storiesOf('ButtonGroup', module)
-  .add('One button', () => (
+const ThirdPageLink = forwardRef<
+  HTMLAnchorElement,
+  AnchorHTMLAttributes<HTMLAnchorElement>
+>(({ children, className }, ref) => (
+  <Link ref={ref} className={className} to="/3">
+    {children}
+  </Link>
+));
+
+const meta: Meta<typeof ButtonGroup> = {
+  component: ButtonGroup,
+};
+
+export default meta;
+type Story = StoryObj<typeof ButtonGroup>;
+
+export const OneButton: Story = {
+  name: 'One button',
+  render: () => (
     <ThemeProvider theme={themeWithButton}>
       <ButtonGroup className="at-button-group">
         <Button appearance="pagination">1</Button>
       </ButtonGroup>
     </ThemeProvider>
-  ))
-  .add('Two buttons (with states)', () => (
+  ),
+};
+
+export const TwoButtons: Story = {
+  name: 'Two buttons (with states)',
+  render: () => (
     <ThemeProvider theme={themeWithButton}>
       <ButtonGroup>
         <Button appearance="pagination" disabled>
@@ -67,8 +88,12 @@ storiesOf('ButtonGroup', module)
         </Button>
       </ButtonGroup>
     </ThemeProvider>
-  ))
-  .add('Three buttons (with links)', () => (
+  ),
+};
+
+export const ThreeButtons: Story = {
+  name: 'Three buttons (with links)',
+  render: () => (
     <MemoryRouter>
       <ThemeProvider theme={themeWithButton}>
         <ButtonGroup>
@@ -76,22 +101,18 @@ storiesOf('ButtonGroup', module)
           <Button appearance="pagination" href="/2">
             2
           </Button>
-          <Button
-            appearance="pagination"
-            component={forwardRef(
-              ({ children, className }, ref: RefObject<HTMLAnchorElement>) => (
-                <Link innerRef={ref} className={className} to="/3">
-                  {children}
-                </Link>
-              )
-            )}>
+          <Button appearance="pagination" component={ThirdPageLink}>
             3
           </Button>
         </ButtonGroup>
       </ThemeProvider>
     </MemoryRouter>
-  ))
-  .add('Themed', () => (
+  ),
+};
+
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => (
     <ThemeProvider theme={complexTheme}>
       <Wrapper>
         <ButtonGroup>
@@ -108,4 +129,5 @@ storiesOf('ButtonGroup', module)
         </ButtonGroup>
       </Wrapper>
     </ThemeProvider>
-  ));
+  ),
+};

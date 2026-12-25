@@ -1,17 +1,15 @@
 /* eslint-disable no-console */
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable import/no-extraneous-dependencies */
-import React, { forwardRef, AllHTMLAttributes } from 'react';
-import { storiesOf } from '@storybook/react';
+import React, { AnchorHTMLAttributes, forwardRef } from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { ThemeProvider } from 'styled-components';
 import { Link, MemoryRouter } from 'react-router-dom';
-import { withKnobs, boolean, text } from '@storybook/addon-knobs';
 
 // eslint-disable-next-line import/no-unresolved
 import { IThemeNamespace } from '@xcritical/theme';
 
-import Button, { buttonThemeNamespace } from '../src';
-import { ButtonTheme } from '../src/interfaces';
+import Button, { buttonThemeNamespace, ButtonTheme } from '../src';
 
 import { MasterCardIcon, ChevronDown, ChevronUp } from './Icons';
 
@@ -155,17 +153,34 @@ const theme: IThemeNamespace<ButtonTheme> = {
   },
 };
 
-storiesOf('Button', module)
-  .addDecorator(withKnobs)
-  .add('Basic', () => (
-    <Button
-      key="button"
-      disabled={boolean('Disabled', false)}
-      ghost={boolean('Ghost', false)}>
-      {text('Button Text', 'Button')}
-    </Button>
-  ))
-  .add('Other', () => (
+const RouterLink = forwardRef<
+  HTMLAnchorElement,
+  AnchorHTMLAttributes<HTMLAnchorElement>
+>(({ href = '', children, ...rest }, ref) => (
+  <Link {...rest} to={href} ref={ref}>
+    {children}
+  </Link>
+));
+
+const meta: Meta<typeof Button> = {
+  component: Button,
+};
+
+export default meta;
+type Story = StoryObj<typeof Button>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  args: {
+    children: 'Button',
+    disabled: false,
+    ghost: false,
+  },
+};
+
+export const Other: Story = {
+  name: 'Other',
+  render: () => (
     <Table>
       <Row>
         <Cell>
@@ -179,9 +194,12 @@ storiesOf('Button', module)
         </Cell>
       </Row>
     </Table>
-  ))
+  ),
+};
 
-  .add('Link', () => (
+export const AsLink: Story = {
+  name: 'Link',
+  render: () => (
     <Table>
       <Row>
         <Cell>
@@ -198,23 +216,18 @@ storiesOf('Button', module)
         </Cell>
       </Row>
     </Table>
-  ))
-  .add('Router Link', () => (
+  ),
+};
+
+export const AsRouterLink: Story = {
+  name: 'Router Link',
+  render: () => (
     <ThemeProvider theme={{}}>
       <MemoryRouter>
         <Table>
           <Row>
             <Cell>
-              <Button
-                href="/ro"
-                component={forwardRef<
-                  HTMLAnchorElement,
-                  Link & AllHTMLAttributes<HTMLAnchorElement>
-                >(({ href = '', children, ...rest }, ref) => (
-                  <Link {...rest} to={href} innerRef={ref}>
-                    {children}
-                  </Link>
-                ))}>
+              <Button href="/ro" component={RouterLink}>
                 Go to
               </Button>
             </Cell>
@@ -222,8 +235,12 @@ storiesOf('Button', module)
         </Table>
       </MemoryRouter>
     </ThemeProvider>
-  ))
-  .add('Themed', () => (
+  ),
+};
+
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => (
     <ThemeProvider theme={theme}>
       <Table>
         <Row>
@@ -298,8 +315,12 @@ storiesOf('Button', module)
         </Row>
       </Table>
     </ThemeProvider>
-  ))
-  .add('Apperance', () => (
+  ),
+};
+
+export const Apperance: Story = {
+  name: 'Apperance',
+  render: () => (
     <ThemeProvider theme={{}}>
       <Table>
         {appearances.map((a) => (
@@ -340,8 +361,12 @@ storiesOf('Button', module)
         ))}
       </Table>
     </ThemeProvider>
-  ))
-  .add('Select', () => (
+  ),
+};
+
+export const Select: Story = {
+  name: 'Select',
+  render: () => (
     <ThemeProvider theme={theme}>
       <Table>
         <Row>
@@ -392,8 +417,12 @@ storiesOf('Button', module)
         </Row>
       </Table>
     </ThemeProvider>
-  ))
-  .add('RTL Support', () => (
+  ),
+};
+
+export const RTLSupport: Story = {
+  name: 'RTL Support',
+  render: () => (
     <Table>
       <Row>
         <Cell>
@@ -459,8 +488,12 @@ storiesOf('Button', module)
         </Cell>
       </Row>
     </Table>
-  ))
-  .add('ClassName & Prefix', () => (
+  ),
+};
+
+export const ClassNameAndPrefix: Story = {
+  name: 'ClassName & Prefix',
+  render: () => (
     <ThemeProvider theme={theme}>
       <Table>
         <Row>
@@ -560,4 +593,5 @@ storiesOf('Button', module)
         </Row>
       </Table>
     </ThemeProvider>
-  ));
+  ),
+};

@@ -4,13 +4,25 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 import * as React from 'react';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import styled, { ThemeProvider, createGlobalStyle } from 'styled-components';
 import { action } from '@storybook/addon-actions';
 
-import Checkbox, { SwitchGroup, checkboxThemeNamespace } from '../src';
-import { CheckboxTheme, ICheckboxProps, IOption } from '../src/interfaces';
+import Checkbox, {
+  checkboxThemeNamespace,
+  CheckboxTheme,
+  ICheckboxProps,
+  IOption,
+  ISwitchGroupProps,
+  SwitchGroup as SwitchGroupWithTheme,
+} from '../src';
 import { Check } from '../src/Icons';
+
+// The types of `withTheme` in styled-components 6.1 lose the component props.
+// Remove this cast after upgrading styled-components.
+const SwitchGroup = SwitchGroupWithTheme as unknown as React.FC<
+  Omit<ISwitchGroupProps, 'theme'> & { classNamePrefix?: string }
+>;
 
 const groupOptions = [
   {
@@ -43,7 +55,7 @@ const groupOptions = [
   },
 ];
 
-export const GlobalStyle = createGlobalStyle`
+const GlobalStyle = createGlobalStyle`
   html,
   body {
     height: 100%;
@@ -191,7 +203,7 @@ const BasicCheckbox = ({
   };
 
   return (
-    <ThemeProvider theme={innerTheme}>
+    <ThemeProvider theme={innerTheme ?? {}}>
       <Checkbox
         appearance={appearance}
         type={type}
@@ -261,8 +273,16 @@ const BasicSwitchGroup = ({
   );
 };
 
-storiesOf('Checkbox', module)
-  .add('Basic', () => (
+const meta: Meta<typeof Checkbox> = {
+  component: Checkbox,
+};
+
+export default meta;
+type Story = StoryObj<typeof Checkbox>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicCheckbox
@@ -270,8 +290,12 @@ storiesOf('Checkbox', module)
         label="Checkbox"
       />
     </div>
-  ))
-  .add('Custom Check Icon', () => (
+  ),
+};
+
+export const CustomCheckIcon: Story = {
+  name: 'Custom Check Icon',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicCheckbox
@@ -280,8 +304,12 @@ storiesOf('Checkbox', module)
         checkIcon={<Check className="at-check" />}
       />
     </div>
-  ))
-  .add('Radio', () => (
+  ),
+};
+
+export const Radio: Story = {
+  name: 'Radio',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicCheckbox
@@ -290,8 +318,12 @@ storiesOf('Checkbox', module)
         type="radio"
       />
     </div>
-  ))
-  .add('Radio Group', () => (
+  ),
+};
+
+export const RadioGroup: Story = {
+  name: 'Radio Group',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicSwitchGroup
@@ -301,8 +333,12 @@ storiesOf('Checkbox', module)
         appearance="default"
       />
     </div>
-  ))
-  .add('Checkbox Group', () => (
+  ),
+};
+
+export const CheckboxGroup: Story = {
+  name: 'Checkbox Group',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicSwitchGroup
@@ -312,8 +348,12 @@ storiesOf('Checkbox', module)
         appearance="default"
       />
     </div>
-  ))
-  .add('Checkbox Group With All Switcher', () => (
+  ),
+};
+
+export const CheckboxGroupWithAllSwitcher: Story = {
+  name: 'Checkbox Group With All Switcher',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicSwitchGroup
@@ -324,8 +364,12 @@ storiesOf('Checkbox', module)
         withAllGroup
       />
     </div>
-  ))
-  .add('Disabled Checkbox', () => (
+  ),
+};
+
+export const DisabledCheckbox: Story = {
+  name: 'Disabled Checkbox',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicCheckbox
@@ -334,8 +378,12 @@ storiesOf('Checkbox', module)
         disabled
       />
     </div>
-  ))
-  .add('Prevent bubbling', () => (
+  ),
+};
+
+export const PreventBubbling: Story = {
+  name: 'Prevent bubbling',
+  render: () => (
     <div onClick={action('bubbling')}>
       <GlobalStyle />
       <BasicCheckbox
@@ -343,8 +391,12 @@ storiesOf('Checkbox', module)
         label="Checkbox"
       />
     </div>
-  ))
-  .add('Themed', () => (
+  ),
+};
+
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => (
     <div>
       <GlobalStyle />
       <BasicCheckbox
@@ -375,4 +427,5 @@ storiesOf('Checkbox', module)
         appearance="horizontal"
       />
     </div>
-  ));
+  ),
+};

@@ -3,7 +3,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable import/no-extraneous-dependencies */
 import * as React from 'react';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import styled, { ThemeProvider } from 'styled-components';
 import { lighten } from 'polished';
 import BookIcon from 'mdi-react/BookIcon';
@@ -13,8 +13,7 @@ import Input from '@xcritical/input';
 import Select from '@xcritical/select';
 import { AllType } from '@xcritical/theme';
 
-import InlineEdit, { inlineEditThemeNamespace } from '../src';
-import { InlineEditTheme } from '../src/interfaces';
+import InlineEdit, { inlineEditThemeNamespace, InlineEditTheme } from '../src';
 
 const generateTheme = (
   baseBgColor: string,
@@ -296,23 +295,43 @@ const InlineEditSelectWithValidation: React.FC<AllType> = ({
   );
 };
 
-storiesOf('InlineEdit', module)
-  .add('Basic', () => (
+const meta: Meta<typeof InlineEdit> = {
+  component: InlineEdit,
+};
+
+export default meta;
+type Story = StoryObj<typeof InlineEdit>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditInput editView={Input} />
     </div>
-  ))
-  .add('Themed', () => (
+  ),
+};
+
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditInput editView={Input} appearance="crm" />
     </div>
-  ))
-  .add('Select', () => (
+  ),
+};
+
+export const WithSelect: Story = {
+  name: 'Select',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditSelect options={options} appearance="crm" />
     </div>
-  ))
-  .add('CustomButtonIcon', () => (
+  ),
+};
+
+export const CustomButtonIcon: Story = {
+  name: 'CustomButtonIcon',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditInput
         cancelIcon={() => <BookIcon color="red" />}
@@ -320,8 +339,12 @@ storiesOf('InlineEdit', module)
         appearance="crm"
       />
     </div>
-  ))
-  .add('InlineEdit with custom validation', () => (
+  ),
+};
+
+export const WithCustomValidation: Story = {
+  name: 'InlineEdit with custom validation',
+  render: () => (
     <div style={{ display: 'flex' }}>
       <div style={{ width: '300px', marginLeft: '10px' }}>
         <p>Input InlineEdit</p>
@@ -332,8 +355,12 @@ storiesOf('InlineEdit', module)
         <InlineEditSelectWithValidation options={options} />
       </div>
     </div>
-  ))
-  .add('Edit view on double click', () => (
+  ),
+};
+
+export const EditOnDoubleClick: Story = {
+  name: 'Edit view on double click',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditInput
         editView={Input}
@@ -341,8 +368,12 @@ storiesOf('InlineEdit', module)
         defaultValue="Edit view on double click"
       />
     </div>
-  ))
-  .add('className & Prefix', () => (
+  ),
+};
+
+export const ClassNameAndPrefix: Story = {
+  name: 'className & Prefix',
+  render: () => (
     <div style={{ width: '200px' }}>
       <BasicInlineEditInput
         cancelIcon={() => <BookIcon color="red" className="at-book-icon" />}
@@ -352,4 +383,5 @@ storiesOf('InlineEdit', module)
         classNamePrefix="at-inline-edit"
       />
     </div>
-  ));
+  ),
+};
