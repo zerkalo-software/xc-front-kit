@@ -41,6 +41,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
   className,
   classNamePrefix,
   arrowComponent = <Arrow classNamePrefix={classNamePrefix} />,
+  'data-testid': dataTestId,
 }) => {
   const themeContext = useContext(ThemeContext);
 
@@ -52,7 +53,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
 
   const sidebarRef = useRef<HTMLDivElement>(null);
   const observerRef: React.MutableRefObject<ResizeObserver | undefined> =
-    useRef();
+    useRef(undefined);
   const clickXRef = useRef(0);
   const widthRef = useRef(propsWidth);
 
@@ -190,14 +191,20 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
 
   return (
     <ThemeProvider theme={(theme ?? themeContext) || {}}>
-      <Root className={className} offsetLeft={offsetLeft} isRTL={isRTL}>
+      <Root
+        className={className}
+        data-testid={dataTestId}
+        offsetLeft={offsetLeft}
+        isRTL={isRTL}>
         <SidebarWrapper
           className={classNamePrefix && `${classNamePrefix}__wrapper`}
+          data-testid={dataTestId && `${dataTestId}__wrapper`}
           ref={sidebarRef}
           isRTL={isRTL}>
           {navComponent && (
             <NavComponentWrapper
-              className={classNamePrefix && `${classNamePrefix}__nav-wrapper`}>
+              className={classNamePrefix && `${classNamePrefix}__nav-wrapper`}
+              data-testid={dataTestId && `${dataTestId}__nav-wrapper`}>
               <Scrollbar
                 className={classNamePrefix && `${classNamePrefix}__scrollbar`}
                 width={navWidth}
@@ -212,6 +219,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
               className={
                 classNamePrefix && `${classNamePrefix}__responsive-wrapper`
               }
+              data-testid={dataTestId && `${dataTestId}__responsive-wrapper`}
               animate={animate}
               width={width}
               isRTL={isRTL}>
@@ -219,6 +227,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
                 className={
                   classNamePrefix && `${classNamePrefix}__child-wrapper`
                 }
+                data-testid={dataTestId && `${dataTestId}__child-wrapper`}
                 animate={animate}>
                 <Scrollbar
                   className={classNamePrefix && `${classNamePrefix}__scrollbar`}
@@ -234,6 +243,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
                   className={
                     classNamePrefix && `${classNamePrefix}__anti-select`
                   }
+                  data-testid={dataTestId && `${dataTestId}__anti-select`}
                   isRTL={isRTL}
                 />
               )}
@@ -242,17 +252,22 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
                 className={
                   classNamePrefix && `${classNamePrefix}__separator-wrapper`
                 }
+                data-testid={dataTestId && `${dataTestId}__separator-wrapper`}
                 isRTL={isRTL}
                 separatorWidth={separatorWidth}
                 onMouseDown={handleMouseDown}>
                 <Separator
                   className={classNamePrefix && `${classNamePrefix}__separator`}
+                  data-testid={dataTestId && `${dataTestId}__separator`}
                   isRTL={isRTL}>
                   {withArrow && (
                     <CloseOpenButton
                       className={
                         classNamePrefix &&
                         `${classNamePrefix}__button-close-open`
+                      }
+                      data-testid={
+                        dataTestId && `${dataTestId}__button-close-open`
                       }
                       toRight={arrowToRight}
                       onClick={handleClose}

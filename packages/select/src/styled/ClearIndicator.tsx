@@ -4,6 +4,8 @@ import { CSSObject } from 'styled-components';
 
 import { Close } from '../Icons';
 
+import { withTestId } from './withTestId';
+
 const ClearIndicator = function <
   Option = unknown,
   IsMulti extends boolean = boolean,
@@ -25,4 +27,4 @@ const ClearIndicator = function <
   );
 };
 
-export default ClearIndicator;
+export default withTestId(ClearIndicator, () => '__clear');

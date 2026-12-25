@@ -19,6 +19,7 @@ export interface IThemeProps {
 }
 
 export interface ISelectOnlyProps {
+  'data-testid'?: string;
   appearance?: string;
   baseAppearance?: string;
   disabled?: boolean;

@@ -10,6 +10,7 @@ const ItemGroup: FunctionComponent<IItemGroupProps> = ({
   appearance,
   baseAppearance,
   className,
+  'data-testid': dataTestId,
 }: IItemGroupProps) => {
   const renderAllItems = (): React.ReactElement | React.ReactElement[] => {
     const allNonEmptyItems = toArray(children);
@@ -21,11 +22,18 @@ const ItemGroup: FunctionComponent<IItemGroupProps> = ({
           : {}),
         ...(appearance ? { appearance } : {}),
         ...(baseAppearance ? { baseAppearance } : {}),
+        ...(dataTestId && !child.props['data-testid']
+          ? { 'data-testid': `${dataTestId}__item-${index}` }
+          : {}),
       })
     );
   };
 
-  return <div className={className}>{renderAllItems()}</div>;
+  return (
+    <div className={className} data-testid={dataTestId}>
+      {renderAllItems()}
+    </div>
+  );
 };
 
 export { ItemGroup };

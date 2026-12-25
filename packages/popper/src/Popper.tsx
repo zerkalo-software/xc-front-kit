@@ -18,9 +18,9 @@ export const Popper: React.FC<IPopperProps> = ({
   autoFlip = true,
   visible = true,
 }) => {
-  const popperInstance = useRef<PopperJS>();
-  const targetRef = useRef<any>();
-  const contentRef = useRef<any>();
+  const popperInstance = useRef<PopperJS | undefined>(undefined);
+  const targetRef = useRef<any>(undefined);
+  const contentRef = useRef<any>(undefined);
 
   const [state, setState] = useState<IPopperState>({
     popperStyles: {

@@ -238,3 +238,18 @@ export const DisabledVirtualization: Story = {
     </>
   ),
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => (
+    <Grid
+      data-testid="grid-example"
+      shouldChangeColumnsWidth
+      shouldMovingColumns
+      columns={columns}
+      items={rows.slice(0, 50)}
+      width={600}
+      height={400}
+    />
+  ),
+};

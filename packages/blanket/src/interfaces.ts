@@ -9,6 +9,7 @@ export interface IBlanketTheme extends ICSSProperties {
 export type BlanketTheme = ITheme<IBlanketTheme>;
 
 export interface IBlanketProps {
+  'data-testid'?: string;
   children?: AllType;
   theme?: BlanketTheme;
   /** Whether mouse events can pierce the blanket. If true, onBlanketClicked will not be fired */

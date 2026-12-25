@@ -36,6 +36,7 @@ export const PureButton = React.forwardRef<HTMLButtonElement, IButtonProps>(
       onClick: onClickProps,
       className,
       classNamePrefix,
+      'data-testid': dataTestId,
       ...rest
     },
     ref: React.MutableRefObject<HTMLButtonElement>
@@ -65,6 +66,7 @@ export const PureButton = React.forwardRef<HTMLButtonElement, IButtonProps>(
       <ThemeProvider theme={innerTheme}>
         <StyledButton
           className={className}
+          data-testid={dataTestId}
           as={element}
           ref={combinedRef}
           role={role}
@@ -83,6 +85,7 @@ export const PureButton = React.forwardRef<HTMLButtonElement, IButtonProps>(
           {!!prefix && (
             <Prefix
               className={classNamePrefix && `${classNamePrefix}__prefix`}
+              data-testid={dataTestId && `${dataTestId}__prefix`}
               isRTL={isRTL}
               appearance={appearance}
               baseAppearance={baseAppearance}>
@@ -92,10 +95,12 @@ export const PureButton = React.forwardRef<HTMLButtonElement, IButtonProps>(
 
           <ContentWrapper
             className={classNamePrefix && `${classNamePrefix}__content-wrapper`}
+            data-testid={dataTestId && `${dataTestId}__content-wrapper`}
             appearance={appearance}
             baseAppearance={baseAppearance}>
             <Content
               className={classNamePrefix && `${classNamePrefix}__content`}
+              data-testid={dataTestId && `${dataTestId}__content`}
               textPosition={textPosition}
               isRTL={isRTL}
               appearance={appearance}
@@ -107,6 +112,7 @@ export const PureButton = React.forwardRef<HTMLButtonElement, IButtonProps>(
           {!!postfix && (
             <Postfix
               className={classNamePrefix && `${classNamePrefix}__postfix`}
+              data-testid={dataTestId && `${dataTestId}__postfix`}
               isRTL={isRTL}
               appearance={appearance}
               baseAppearance={baseAppearance}>

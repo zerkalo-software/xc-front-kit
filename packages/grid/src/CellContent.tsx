@@ -23,6 +23,7 @@ type CellContentProps = {
   isSelected: boolean;
   rowHeight?: number;
   autoFitLastColumn?: boolean;
+  dataTestId?: string;
 };
 
 export const CellContent = React.memo(
@@ -35,6 +36,7 @@ export const CellContent = React.memo(
     autoFitLastColumn,
     isSelected,
     rowHeight,
+    dataTestId,
   }: CellContentProps) => {
     const { isExpandable } = getBaseColls(cell);
 
@@ -58,6 +60,9 @@ export const CellContent = React.memo(
         even={!!(vr.index % 2)}
         key={cell.id}
         className={className}
+        data-testid={
+          dataTestId && `${dataTestId}__cell-${row.id}-${cell.column.id}`
+        }
         autoFitLastColumn={autoFitLastColumn}
         selected={isSelected}
         data-column-id={cell.column.id}
@@ -74,6 +79,7 @@ export const CellContent = React.memo(
           center={columnDef._base.center}>
           {isExpandable && row.getCanExpand() && (
             <ExpandButtonWrapper
+              data-testid={dataTestId && `${dataTestId}__expand-${row.id}`}
               onClick={onClick(row)}
               theme={theme}
               className={`table__expand-button ${

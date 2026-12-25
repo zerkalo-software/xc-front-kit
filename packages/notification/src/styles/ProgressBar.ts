@@ -5,6 +5,14 @@ export const ProgressBar = (progressBarStyles: CSSObject): RuleSet => css`
     ${progressBarStyles}
   }
 
+  .Toastify__progress-bar--wrp[data-hidden='true'] {
+    opacity: 0;
+  }
+
+  .Toastify__progress-bar--bg {
+    display: none;
+  }
+
   @keyframes Toastify__trackProgress {
     0% {
       transform: scaleX(1);

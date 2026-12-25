@@ -23,6 +23,7 @@ export const TagCondition: React.FC<ITagConditionProps> = ({
   onRemoveFilter,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const { key: guid, condition, column } = currentFilterState;
 
@@ -78,20 +79,24 @@ export const TagCondition: React.FC<ITagConditionProps> = ({
   }, [guid, onRemoveFilter]);
 
   return (
-    <TagConditionsWrapper className={className}>
+    <TagConditionsWrapper className={className} data-testid={dataTestId}>
       <RemoveConditionButton
         className={classNamePrefix && `${classNamePrefix}__remove`}
+        data-testid={dataTestId && `${dataTestId}__remove`}
         onClick={onRemoveCondition}>
         <Remove size={20} />
       </RemoveConditionButton>
 
-      <DropdownItem className={classNamePrefix && `${classNamePrefix}__type`}>
+      <DropdownItem
+        className={classNamePrefix && `${classNamePrefix}__type`}
+        data-testid={dataTestId && `${dataTestId}__type`}>
         <TagLabel className={classNamePrefix && `${classNamePrefix}__label`}>
           Conditions
         </TagLabel>
         <Select
           shouldFitContainer
           className={classNamePrefix && `${classNamePrefix}__conditions`}
+          data-testid={dataTestId && `${dataTestId}__select`}
           appearance="filters-tag-condition"
           menuPortalTarget={document.body}
           styles={tagConditionSelectStyles}
@@ -106,7 +111,8 @@ export const TagCondition: React.FC<ITagConditionProps> = ({
       </DropdownItem>
       {selectedCondition?.hasValue ? (
         <DropdownItem
-          className={classNamePrefix && `${classNamePrefix}__value`}>
+          className={classNamePrefix && `${classNamePrefix}__value`}
+          data-testid={dataTestId && `${dataTestId}__value`}>
           <TagLabel>Value</TagLabel>
 
           <FilterValueElement
@@ -116,6 +122,7 @@ export const TagCondition: React.FC<ITagConditionProps> = ({
             filterData={currentFilterState}
             validationError={validationError}
             classNamePrefix={classNamePrefix}
+            data-testid={dataTestId}
           />
         </DropdownItem>
       ) : null}

@@ -16,6 +16,7 @@ export const PureSwitchGroup: React.FC<ISwitchGroupProps> = ({
   checkIcon,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const [values, setValues] = useState(propValues);
 
@@ -44,6 +45,7 @@ export const PureSwitchGroup: React.FC<ISwitchGroupProps> = ({
   return (
     <SwitchGroupWrapper
       className={className}
+      data-testid={dataTestId}
       appearance={appearance}
       baseAppearance={baseAppearance}>
       {options.map(({ value, label }) => (
@@ -57,6 +59,7 @@ export const PureSwitchGroup: React.FC<ISwitchGroupProps> = ({
           disabled={disabled}
           onChange={() => handleChange(value)}
           className={className && `${className}__checkbox`}
+          data-testid={dataTestId && `${dataTestId}__checkbox-${value}`}
           classNamePrefix={classNamePrefix}
         />
       ))}

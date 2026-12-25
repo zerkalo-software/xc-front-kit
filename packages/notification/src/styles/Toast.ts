@@ -5,6 +5,16 @@ export const Toast = (toastStyles: CSSObject): RuleSet => css`
     ${toastStyles}
   }
 
+  .Toastify__toast {
+    touch-action: none;
+  }
+
+  /* react-toastify removes a toast when its exit animation ends */
+  .Toastify--animate {
+    animation-fill-mode: both;
+    animation-duration: 750ms;
+  }
+
   .Toastify__toast--rtl {
     direction: rtl;
   }

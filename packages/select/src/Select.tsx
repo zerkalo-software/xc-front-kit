@@ -20,6 +20,7 @@ import {
   ClearIndicator,
   MultiValueRemove,
   MenuList,
+  componentsWithTestId,
   getFormatOptionLabel,
 } from './styled';
 import { themeConverter } from './utils';
@@ -52,7 +53,7 @@ export const PureSelect = function <
     IThemeNamespace<ISelectBaseTheme> | undefined
   >(ThemeContext);
   const innerTheme = (theme ?? themeContext) || {};
-  const selectRef = useRef<any>();
+  const selectRef = useRef<any>(undefined);
 
   const formatOptionLabel = useMemo(
     () =>
@@ -90,6 +91,7 @@ export const PureSelect = function <
   );
 
   const _components: SelectComponentsConfig<Option, IsMulti, Group> = {
+    ...componentsWithTestId,
     DropdownIndicator,
     ClearIndicator,
     MultiValueRemove,

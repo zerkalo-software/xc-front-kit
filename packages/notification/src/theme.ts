@@ -53,7 +53,7 @@ export const defaultNotificationTheme: INotificationTheme = {
     width: '100%',
     height: '5px',
     zIndex: 9999,
-    opacity: 0.7,
+    opacity: 1,
     backgroundColor: 'rgba(255, 255, 255, 0.7)',
     transformOrigin: 'left',
   },

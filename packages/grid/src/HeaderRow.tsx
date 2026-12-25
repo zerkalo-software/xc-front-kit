@@ -20,6 +20,7 @@ type HeaderRowProps = {
   shouldMovingColumns: boolean;
   columnOrder: string[];
   vcs: VirtualItem[];
+  dataTestId?: string;
 };
 
 export const HeaderRow: React.FC<HeaderRowProps> = ({
@@ -30,6 +31,7 @@ export const HeaderRow: React.FC<HeaderRowProps> = ({
   columnOrder,
   autoFitLastColumn = false,
   vcs,
+  dataTestId,
 }) => {
   const { left, center, right } = useMemo(
     () =>
@@ -67,6 +69,7 @@ export const HeaderRow: React.FC<HeaderRowProps> = ({
         />
         {left.map((header) => (
           <HeaderCellWrapper
+            dataTestId={dataTestId}
             key={header.id}
             theme={theme}
             autoFitLastColumn={false}
@@ -85,6 +88,7 @@ export const HeaderRow: React.FC<HeaderRowProps> = ({
 
           return (
             <HeaderCellWrapper
+              dataTestId={dataTestId}
               key={header.id}
               theme={theme}
               header={header}
@@ -97,6 +101,7 @@ export const HeaderRow: React.FC<HeaderRowProps> = ({
 
         {right.map((header) => (
           <HeaderCellWrapper
+            dataTestId={dataTestId}
             key={header.id}
             theme={theme}
             header={header}

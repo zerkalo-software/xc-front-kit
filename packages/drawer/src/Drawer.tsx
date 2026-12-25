@@ -30,8 +30,9 @@ import { ArrowLeft, ArrowRight } from './Icons';
 import { getElementStyles } from './utils';
 
 export interface IDrawerProps {
+  'data-testid'?: string;
   appearance?: string;
-  title?: string | number | JSX.Element;
+  title?: string | number | React.JSX.Element;
   baseAppearance?: string;
   isOpen?: boolean;
   theme?: DrawerTheme;
@@ -72,6 +73,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
     title,
     onChangeWidth = () => {},
     classNamePrefix,
+    'data-testid': dataTestId,
   }) => {
     const [animate, setAnimate] = useState(true);
     const themeContext = useContext<IThemeNamespace<DrawerTheme> | undefined>(
@@ -179,10 +181,12 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
       <ThemeProvider theme={innerTheme}>
         <Portal
           className={classNamePrefix && `${classNamePrefix}__portal`}
+          data-testid={dataTestId && `${dataTestId}__portal`}
           id="drawer"
           zIndex="unset">
           <Wrapper
             className={classNamePrefix && `${classNamePrefix}__wrapper`}
+            data-testid={dataTestId}
             appearance={appearance}
             baseAppearance={baseAppearance}
             width={width}
@@ -190,6 +194,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
             transition={componentTransitionTime}>
             <Content
               className={classNamePrefix && `${classNamePrefix}__content`}
+              data-testid={dataTestId && `${dataTestId}__content`}
               appearance={appearance}
               baseAppearance={baseAppearance}>
               {isRenderContent && needRenderHeader && (
@@ -197,6 +202,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
                   className={
                     classNamePrefix && `${classNamePrefix}__header-wrapper`
                   }
+                  data-testid={dataTestId && `${dataTestId}__header`}
                   appearance={appearance}
                   baseAppearance={baseAppearance}>
                   {withCloseButton && (
@@ -205,6 +211,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
                         classNamePrefix &&
                         `${classNamePrefix}__close-icon-wrapper`
                       }
+                      data-testid={dataTestId && `${dataTestId}__close`}
                       onClick={onClose}
                       appearance={appearance}
                       baseAppearance={baseAppearance}>
@@ -231,6 +238,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
                     className={
                       classNamePrefix && `${classNamePrefix}__title-wrapper`
                     }
+                    data-testid={dataTestId && `${dataTestId}__title`}
                     appearance={appearance}
                     baseAppearance={baseAppearance}>
                     {title}
@@ -240,6 +248,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
 
               <Body
                 className={classNamePrefix && `${classNamePrefix}__body`}
+                data-testid={dataTestId && `${dataTestId}__body`}
                 appearance={appearance}
                 baseAppearance={baseAppearance}>
                 {isRenderContent && children}
@@ -248,6 +257,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
 
             <Separator
               className={classNamePrefix && `${classNamePrefix}__separator`}
+              data-testid={dataTestId && `${dataTestId}__separator`}
               appearance={appearance}
               baseAppearance={baseAppearance}
               onMouseDown={handleMouseDown}
@@ -260,6 +270,7 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
           {antiSelectLayer && (
             <AntiSelect
               className={classNamePrefix && `${classNamePrefix}__anti-select`}
+              data-testid={dataTestId && `${dataTestId}__anti-select`}
               appearance={appearance}
               baseAppearance={baseAppearance}
               isRTL={isRTL}
@@ -269,12 +280,14 @@ export const Drawer: React.FC<React.PropsWithChildren<IDrawerProps>> = memo(
         {withBlanket && isRenderContent && (
           <BlanketWrapper
             className={classNamePrefix && `${classNamePrefix}__blanket-wrapper`}
+            data-testid={dataTestId && `${dataTestId}__blanket-wrapper`}
             visible={!!width}
             appearance={appearance}
             baseAppearance={baseAppearance}
             transition={transition}>
             <Blanket
               className={classNamePrefix && `${classNamePrefix}__blanket`}
+              data-testid={dataTestId && `${dataTestId}__blanket`}
               isTinted
               onBlanketClicked={onClose}
             />

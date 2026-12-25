@@ -5,6 +5,7 @@ import { IThemeNamespace } from '@xcritical/theme';
 import { Position } from '@xcritical/popper';
 
 export interface IPopover {
+  'data-testid'?: string;
   children: any;
   content: any;
   position: Position;

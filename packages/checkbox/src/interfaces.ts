@@ -19,6 +19,7 @@ export interface IStyledProps {
 }
 
 export interface ICheckboxProps {
+  'data-testid'?: string;
   theme?: CheckboxTheme;
   appearance?: string;
   baseAppearance?: string;
@@ -50,6 +51,7 @@ export interface IOption {
 }
 
 export interface ISwitchGroupProps extends IStyledProps {
+  'data-testid'?: string;
   type?: 'checkbox' | 'radio';
   values: (string | number)[];
   checkIcon?: ICheckboxProps['checkIcon'];

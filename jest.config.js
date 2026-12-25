@@ -6,19 +6,14 @@ module.exports = {
     '<rootDir>/packages',
   ],
   transform: {
-    '^.+\\.tsx?$': 'ts-jest',
+    '^.+\\.tsx?$': ['ts-jest', { babelConfig: false }],
   },
   modulePathIgnorePatterns: ['<rootDir>/.publish/', '<rootDir>/node_modules/'],
   moduleFileExtensions: ['ts', 'tsx', 'json', 'js', 'jsx', 'node'],
   setupFilesAfterEnv: ['<rootDir>/jest-setup.ts'],
-  globals: {
-    'ts-jest': {
-      babelConfig: false,
-    },
-  },
   collectCoverage: true,
   verbose: true,
-  name: '@xcritical/xc-front-kit',
+  id: '@xcritical/xc-front-kit',
   displayName: {
     name: '@xcritical/xc-front-kit',
     color: 'blue',

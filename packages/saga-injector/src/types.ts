@@ -1,4 +1,4 @@
-import { CombinedState, Reducer, Store } from 'redux';
+import { Reducer, Store } from 'redux';
 import { SagaMiddleware } from '@redux-saga/core';
 import { Task } from 'redux-saga';
 
@@ -6,8 +6,8 @@ import { Task } from 'redux-saga';
 // сейчас если передать и редюсер и саги но передать только ключ для саг/редюсера,
 // без второго и без keyName общего, то ошибки нет. должна быть
 export interface IBaseInjectProps {
-  children: JSX.Element;
-  fallback?: JSX.Element;
+  children: React.JSX.Element;
+  fallback?: React.JSX.Element;
   allowSagaUnmount?: boolean;
   reloadSagaIfChanged?: boolean;
 }
@@ -69,5 +69,5 @@ export interface IInjectorStore extends Store {
   injectedSagas: Record<string, IInjectedSaga | undefined>;
   createReducer: (
     injectedReducers?: Record<string, unknown>
-  ) => Reducer<CombinedState<Record<string, unknown>>>;
+  ) => Reducer<Record<string, unknown>>;
 }

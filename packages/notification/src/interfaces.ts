@@ -18,13 +18,14 @@ export interface INotificationTheme extends IToast {
   error?: IToast;
 }
 
-export interface INotification extends ToastContainerProps {
+export interface INotification extends Omit<ToastContainerProps, 'theme'> {
+  'data-testid'?: string;
   theme?: {
     [namespace: string]: INotificationTheme;
   };
 }
 
-export interface INotificationContainer extends ToastContainerProps {
+export interface INotificationContainer extends INotification {
   className?: string;
   classNamePrefix?: string;
 }

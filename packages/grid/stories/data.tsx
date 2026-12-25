@@ -7,8 +7,10 @@ import KeyboardArrowDownIcon from 'mdi-react/KeyboardArrowDownIcon';
 import KeyboardArrowUpIcon from 'mdi-react/KeyboardArrowUpIcon';
 import { faker } from '@faker-js/faker';
 
+// eslint-disable-next-line import/no-unresolved
+import { Popover, popoverThemeNamespace } from '@xcritical/popover';
+
 import { ICellRenderParams, IColumn, IMappedItem } from '../src/interfaces';
-import { Popover, popoverThemeNamespace } from '../../popover';
 import { GridPositions } from '../src/consts';
 
 const renderFunc = (
@@ -68,7 +70,7 @@ export const columns = [
     width,
     headerName: 'Number row',
     field: 'row',
-    position: 'right',
+    position: GridPositions.RIGHT,
   },
   {
     center,
@@ -87,7 +89,7 @@ export const columns = [
     width,
     headerName: 'Price',
     field: 'price',
-    position: 'right',
+    position: GridPositions.RIGHT,
   },
   {
     center,

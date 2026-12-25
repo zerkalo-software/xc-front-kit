@@ -30,6 +30,7 @@ export const MoreFilterSelect: React.FC<IMoreButtonWithFilterSelectorProps> = ({
   onChange,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { showedFilters, hiddenedFilters } = useMemo(() => {
@@ -91,6 +92,7 @@ export const MoreFilterSelect: React.FC<IMoreButtonWithFilterSelectorProps> = ({
 
   return (
     <Dropdown
+      data-testid={dataTestId}
       className={className}
       classNamePrefix={classNamePrefix}
       isOpen={isOpen}
@@ -99,6 +101,7 @@ export const MoreFilterSelect: React.FC<IMoreButtonWithFilterSelectorProps> = ({
       target={
         <Button
           className={`${classNamePrefix}-more__button`}
+          data-testid={dataTestId && `${dataTestId}__button`}
           appearance="filters-more"
           baseAppearance="link"
           selected={isOpen}
@@ -112,6 +115,7 @@ export const MoreFilterSelect: React.FC<IMoreButtonWithFilterSelectorProps> = ({
       <Select
         autoFocus
         className={`${classNamePrefix}-more__select`}
+        data-testid={dataTestId && `${dataTestId}__select`}
         classNamePrefix={`${classNamePrefix}-more-select`}
         appearance="filters-more"
         backspaceRemovesValue={false}
