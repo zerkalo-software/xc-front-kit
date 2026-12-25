@@ -52,7 +52,7 @@ export const PureSelect = function <
     IThemeNamespace<ISelectBaseTheme> | undefined
   >(ThemeContext);
   const innerTheme = (theme ?? themeContext) || {};
-  const selectRef = useRef<any>();
+  const selectRef = useRef<any>(undefined);
 
   const formatOptionLabel = useMemo(
     () =>

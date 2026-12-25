@@ -6,8 +6,8 @@ import { Task } from 'redux-saga';
 // сейчас если передать и редюсер и саги но передать только ключ для саг/редюсера,
 // без второго и без keyName общего, то ошибки нет. должна быть
 export interface IBaseInjectProps {
-  children: JSX.Element;
-  fallback?: JSX.Element;
+  children: React.JSX.Element;
+  fallback?: React.JSX.Element;
   allowSagaUnmount?: boolean;
   reloadSagaIfChanged?: boolean;
 }

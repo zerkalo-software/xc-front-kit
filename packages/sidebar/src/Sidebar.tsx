@@ -52,7 +52,7 @@ export const PureSidebar: React.FC<ISidebarProps> = ({
 
   const sidebarRef = useRef<HTMLDivElement>(null);
   const observerRef: React.MutableRefObject<ResizeObserver | undefined> =
-    useRef();
+    useRef(undefined);
   const clickXRef = useRef(0);
   const widthRef = useRef(propsWidth);
 

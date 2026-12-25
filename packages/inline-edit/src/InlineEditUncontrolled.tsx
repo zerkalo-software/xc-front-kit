@@ -48,7 +48,7 @@ export const InlineEditUncontrolled = function <TFieldValue>({
   const editButtonRef = createRef<HTMLButtonElement>();
   const confirmButtonRef = createRef<HTMLButtonElement>();
   const cancelButtonRef = createRef<HTMLButtonElement>();
-  const contentRef = useRef<any>();
+  const contentRef = useRef<any>(undefined);
 
   const [value, setValue] = useState(valueProp);
 

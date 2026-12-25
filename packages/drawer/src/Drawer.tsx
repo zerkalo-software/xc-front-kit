@@ -31,7 +31,7 @@ import { getElementStyles } from './utils';
 
 export interface IDrawerProps {
   appearance?: string;
-  title?: string | number | JSX.Element;
+  title?: string | number | React.JSX.Element;
   baseAppearance?: string;
   isOpen?: boolean;
   theme?: DrawerTheme;

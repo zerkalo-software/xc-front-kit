@@ -36,13 +36,13 @@ export const Popover: React.FC<IPopover> = memo(
     classNamePrefix,
     onOutsideClick,
   }) => {
-    const popoverTargetRef = useRef<any>();
-    const popoverContentRef = useRef<any>();
-    const popperScheduleUpdateRef = useRef<any>();
+    const popoverTargetRef = useRef<any>(undefined);
+    const popoverContentRef = useRef<any>(undefined);
+    const popperScheduleUpdateRef = useRef<any>(undefined);
     const timeOutRef = useRef<any>(null);
     const popoverContentObserverRef: React.MutableRefObject<
       ResizeObserver | undefined
-    > = useRef();
+    > = useRef(undefined);
 
     const [_visible, _setVisible] = useState(false);
 

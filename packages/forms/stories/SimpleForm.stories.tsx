@@ -10,7 +10,7 @@ import Button from '@xcritical/button';
 
 import Form, { FormField } from '../src';
 
-import { FormInput, Textarea } from './SampleComponents';
+import { FormInput, RadioInput, Textarea } from './SampleComponents';
 import store from './store';
 
 const selectOptions = [
@@ -81,7 +81,7 @@ const SimpleFormExample: React.FC = () => {
           <label>
             <FormField
               name="sex"
-              component={FormInput}
+              component={RadioInput}
               type="radio"
               value="male"
             />
@@ -90,7 +90,7 @@ const SimpleFormExample: React.FC = () => {
           <label>
             <FormField
               name="sex"
-              component={FormInput}
+              component={RadioInput}
               type="radio"
               value="female"
             />

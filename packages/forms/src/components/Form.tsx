@@ -14,23 +14,26 @@ export const PureForm: React.FC<IFormProps> = ({
 }) => {
   const fieldNames: string[] = [];
 
-  const findChildPropName = useCallback((child: React.ReactElement): void => {
-    if (!isNil(child) && child.props) {
-      Object.keys(child.props).forEach((key) => {
-        const currentChildValue = child.props[key];
+  const findChildPropName = useCallback(
+    (child: React.ReactElement<any>): void => {
+      if (!isNil(child) && child.props) {
+        Object.keys(child.props).forEach((key) => {
+          const currentChildValue = child.props[key];
 
-        if (key === 'children') {
-          if (Array.isArray(currentChildValue)) {
-            React.Children.forEach(currentChildValue, findChildPropName);
-          } else if (isObject(currentChildValue)) {
-            findChildPropName(currentChildValue as React.ReactElement);
+          if (key === 'children') {
+            if (Array.isArray(currentChildValue)) {
+              React.Children.forEach(currentChildValue, findChildPropName);
+            } else if (isObject(currentChildValue)) {
+              findChildPropName(currentChildValue as React.ReactElement<any>);
+            }
+          } else if (key === 'name') {
+            fieldNames.push(currentChildValue);
           }
-        } else if (key === 'name') {
-          fieldNames.push(currentChildValue);
-        }
-      });
-    }
-  }, []);
+        });
+      }
+    },
+    []
+  );
 
   const $className = `xc-field-${name}${namespace ? `-${namespace}` : ''} ${
     className ?? ''

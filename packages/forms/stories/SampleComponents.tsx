@@ -5,15 +5,12 @@ import styled from 'styled-components';
 // eslint-disable-next-line import/no-unresolved
 import XcInput from '@xcritical/input';
 
-// With @types/react < 19, FormField rejects forwardRef and styled components
-// because their optional `onChange` does not match in `propTypes`.
-// Try removing this cast after the upgrade to @types/react 19.
-const asFormComponent = (component: React.ElementType) =>
-  component as React.ComponentType<any>;
-
-export const FormInput = asFormComponent(XcInput);
-export const Input = asFormComponent(styled.input``);
-export const Textarea = asFormComponent(styled.textarea``);
+export const FormInput = XcInput;
+// `FormField` sets `value` from the form state, so its types reject a `value` prop.
+// The radio buttons pass one, so they need a component with loose types.
+export const RadioInput: React.ComponentType<any> = XcInput;
+export const Input = styled.input``;
+export const Textarea = styled.textarea``;
 
 export const InputWithErrorWrapper = styled.div`
   margin-bottom: 15px;
