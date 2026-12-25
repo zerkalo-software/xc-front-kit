@@ -46,7 +46,7 @@ export interface IColumn {
     rowIndex: number,
     params: ICellRenderParams
   ) => CellContent;
-  fixedPosition?: GridPositions.LEFT | GridPositions.RIGHT;
+  fixedPosition?: GridPositions;
   sortable?: boolean;
   resizable?: boolean;
   sortingFn?: SortingFnOption<IItem>;
