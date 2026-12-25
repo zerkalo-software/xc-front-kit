@@ -2,9 +2,8 @@
 import React, { useState, useCallback, useMemo } from 'react';
 import styled, { ThemeProvider } from 'styled-components';
 import { Provider, connect } from 'react-redux';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import CloseCircleOutlineIcon from 'mdi-react/CloseCircleOutlineIcon';
-import { withKnobs, text } from '@storybook/addon-knobs';
 
 import { colors } from '@xcritical/theme';
 
@@ -15,6 +14,7 @@ import ModalPortal, {
   modalThemeNamespace,
   xcriticalModalOpen,
   getModalByName,
+  IModalOwnProps,
 } from '../src';
 
 import { store } from './store';
@@ -177,6 +177,7 @@ const Modals = ({ component: ModalComponent }): React.ReactElement => {
         </button>
       </ModalComponent>
       {ModalComponent === Modal ? (
+        // @ts-expect-error ModalProvider does not declare `children` (needed since @types/react 18)
         <ModalProvider>
           <ModalComponent
             isOpen={isSecondOpen}
@@ -203,32 +204,107 @@ const Modals = ({ component: ModalComponent }): React.ReactElement => {
   );
 };
 
-storiesOf('ConnectedModal', module)
-  .addDecorator(withKnobs)
-  .add('Default', () => (
-    <Provider store={store}>
-      <ThemeProvider theme={emptyTheme}>
-        <StyledButton
-          onClick={() => store.dispatch(xcriticalModalOpen('defaultModal'))}>
-          Open Default Modal
-        </StyledButton>
+const FullScreenModal: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isFullScreen, setIsFullScreen] = useState(true);
 
-        <ConnectedModal
-          title="Default Modal"
-          name="defaultModal"
-          width={text('Width', 'auto')}
-          minWidth={text('Min width', '100px')}
-          maxWidth={text('Max width', '300px')}>
-          <div>Body example</div>
-          <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident,
-            rem!
-          </div>
-        </ConnectedModal>
-      </ThemeProvider>
-    </Provider>
-  ))
-  .add('With custom icon close', () => (
+  const handleOpen = useCallback(() => {
+    setIsOpen(true);
+  }, []);
+  const handleClose = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
+  const handleChangeFullScreen = useCallback(() => {
+    setIsFullScreen(!isFullScreen);
+  }, [isFullScreen]);
+
+  const modalSizes = useMemo(() => {
+    if (isFullScreen) {
+      return {
+        width: '100%',
+        height: '100%',
+        maxWidth: '100%',
+      };
+    }
+
+    return {};
+  }, [isFullScreen]);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <button type="button" onClick={handleOpen}>
+        Open modal
+      </button>
+      <br />
+      <label htmlFor="change-fullscreen">
+        <input
+          id="change-fullscreen"
+          type="checkbox"
+          onChange={handleChangeFullScreen}
+          checked={isFullScreen}
+        />
+        Is Full Screen
+      </label>
+      <ModalPortal
+        name="full-screen"
+        title="Full Screen"
+        isOpen={isOpen}
+        onModalCancel={handleClose}
+        {...modalSizes}>
+        <div>
+          <h1>This is Full Screen Modal</h1>
+        </div>
+      </ModalPortal>
+    </ThemeProvider>
+  );
+};
+
+type ModalSizeArgs = Pick<IModalOwnProps, 'width' | 'minWidth' | 'maxWidth'>;
+
+const DefaultModal: React.FC<
+  ModalSizeArgs & { className?: string; classNamePrefix?: string }
+> = (props) => (
+  <Provider store={store}>
+    <ThemeProvider theme={emptyTheme}>
+      <StyledButton
+        onClick={() => store.dispatch(xcriticalModalOpen('defaultModal'))}>
+        Open Default Modal
+      </StyledButton>
+
+      <ConnectedModal {...props} title="Default Modal" name="defaultModal">
+        <div>Body example</div>
+        <div>
+          Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident,
+          rem!
+        </div>
+      </ConnectedModal>
+    </ThemeProvider>
+  </Provider>
+);
+
+const meta: Meta<ModalSizeArgs> = {
+  title: 'modal/stories/Modal',
+};
+
+export default meta;
+type Story = StoryObj<ModalSizeArgs>;
+
+const sizeArgs: ModalSizeArgs = {
+  width: 'auto',
+  minWidth: '100px',
+  maxWidth: '300px',
+};
+
+export const Default: Story = {
+  name: 'Default',
+  args: sizeArgs,
+  render: (args) => <DefaultModal {...args} />,
+};
+
+export const WithCustomIconClose: Story = {
+  name: 'With custom icon close',
+  render: () => (
     <Provider store={store}>
       <ThemeProvider theme={emptyTheme}>
         <StyledButton
@@ -250,15 +326,23 @@ storiesOf('ConnectedModal', module)
         </ConnectedModal>
       </ThemeProvider>
     </Provider>
-  ))
-  .add('With payload', () => (
+  ),
+};
+
+export const WithPayload: Story = {
+  name: 'With payload',
+  render: () => (
     <Provider store={store}>
       <ThemeProvider theme={emptyTheme}>
         <ConnectedModalWithPayload />
       </ThemeProvider>
     </Provider>
-  ))
-  .add('With Theme', () => (
+  ),
+};
+
+export const WithTheme: Story = {
+  name: 'With Theme',
+  render: () => (
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <ThemedModal appearance="themedModal" />
@@ -266,94 +350,40 @@ storiesOf('ConnectedModal', module)
         <ThemedModal appearance="mobile" />
       </ThemeProvider>
     </Provider>
-  ))
-  .add('Two Modals', () => (
+  ),
+};
+
+export const TwoModals: Story = {
+  name: 'Two Modals',
+  render: () => (
     <ThemeProvider theme={emptyTheme}>
       <Modals component={Modal} />
     </ThemeProvider>
-  ))
-  .add('Two Modals Portal', () => (
+  ),
+};
+
+export const TwoModalsPortal: Story = {
+  name: 'Two Modals Portal',
+  render: () => (
     <ThemeProvider theme={emptyTheme}>
       <Modals component={ModalPortal} />
     </ThemeProvider>
-  ))
-  .add('Full Screen', () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isFullScreen, setIsFullScreen] = useState(true);
+  ),
+};
 
-    const handleOpen = useCallback(() => {
-      setIsOpen(true);
-    }, []);
-    const handleClose = useCallback(() => {
-      setIsOpen(false);
-    }, []);
+export const FullScreen: Story = {
+  name: 'Full Screen',
+  render: () => <FullScreenModal />,
+};
 
-    const handleChangeFullScreen = useCallback(() => {
-      setIsFullScreen(!isFullScreen);
-    }, [isFullScreen]);
-
-    const modalSizes = useMemo(() => {
-      if (isFullScreen) {
-        return {
-          width: '100%',
-          height: '100%',
-          maxWidth: '100%',
-        };
-      }
-
-      return {};
-    }, [isFullScreen]);
-
-    return (
-      <ThemeProvider theme={theme}>
-        <button type="button" onClick={handleOpen}>
-          Open modal
-        </button>
-        <br />
-        <label htmlFor="change-fullscreen">
-          <input
-            id="change-fullscreen"
-            type="checkbox"
-            onChange={handleChangeFullScreen}
-            checked={isFullScreen}
-          />
-          Is Full Screen
-        </label>
-        <ModalPortal
-          name="full-screen"
-          title="Full Screen"
-          isOpen={isOpen}
-          onModalCancel={handleClose}
-          {...modalSizes}>
-          <div>
-            <h1>This is Full Screen Modal</h1>
-          </div>
-        </ModalPortal>
-      </ThemeProvider>
-    );
-  })
-  .add('className & Prefix', () => (
-    <Provider store={store}>
-      <ThemeProvider theme={emptyTheme}>
-        <StyledButton
-          onClick={() => store.dispatch(xcriticalModalOpen('defaultModal'))}>
-          Open Default Modal
-        </StyledButton>
-
-        <ConnectedModal
-          className="at-modal-root"
-          classNamePrefix="at-modal"
-          title="Default Modal"
-          name="defaultModal"
-          width={text('Width', 'auto')}
-          minWidth={text('Min width', '100px')}
-          maxWidth={text('Max width', '300px')}>
-          <div>Body example</div>
-          <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Provident,
-            rem!
-          </div>
-        </ConnectedModal>
-      </ThemeProvider>
-    </Provider>
-  ));
+export const ClassNameAndPrefix: Story = {
+  name: 'className & Prefix',
+  args: sizeArgs,
+  render: (args) => (
+    <DefaultModal
+      {...args}
+      className="at-modal-root"
+      classNamePrefix="at-modal"
+    />
+  ),
+};

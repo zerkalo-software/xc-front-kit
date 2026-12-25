@@ -1,6 +1,6 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import styled, { ThemeProvider } from 'styled-components';
 
 import {
@@ -104,7 +104,24 @@ const ThemedNotification: React.FC = () => (
   </ThemeProvider>
 );
 
-storiesOf('Notification', module)
-  .add('Animation', () => <AnimationNotification />)
-  .add('Type', () => <TypeNotification />)
-  .add('Themed', () => <ThemedNotification />);
+const meta: Meta<typeof Notification> = {
+  component: Notification,
+};
+
+export default meta;
+type Story = StoryObj<typeof Notification>;
+
+export const Animation: Story = {
+  name: 'Animation',
+  render: () => <AnimationNotification />,
+};
+
+export const Type: Story = {
+  name: 'Type',
+  render: () => <TypeNotification />,
+};
+
+export const Themed: Story = {
+  name: 'Themed',
+  render: () => <ThemedNotification />,
+};

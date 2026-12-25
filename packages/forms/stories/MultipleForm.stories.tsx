@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/label-has-associated-control */
 /* eslint-disable jsx-a11y/control-has-associated-label */
 /* eslint-disable import/no-unresolved */
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 import { Provider } from 'react-redux';
 
@@ -10,16 +10,26 @@ import Form, { FormField } from '../src';
 import { Input } from './SampleComponents';
 import store from './store';
 
-storiesOf('Form', module)
-  .addDecorator((Story) => (
-    <Provider store={store}>
-      <Story />
-    </Provider>
-  ))
-  .add('Mirroring Form', () => (
+const meta: Meta<typeof Form> = {
+  component: Form,
+  decorators: [
+    (Story) => (
+      <Provider store={store}>
+        <Story />
+      </Provider>
+    ),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof Form>;
+
+export const MultipleForm: Story = {
+  name: 'Multiple Form',
+  render: () => (
     <>
       <h1>Form 1</h1>
-      <Form name="form3">
+      <Form name="form1">
         <div>
           <label>First Name</label>
           <div>
@@ -43,8 +53,8 @@ storiesOf('Form', module)
           </div>
         </div>
       </Form>
-      <h1>Form 1</h1>
-      <Form name="form3">
+      <h1>Form 2</h1>
+      <Form name="form2">
         <div>
           <label>First Name</label>
           <div>
@@ -69,4 +79,5 @@ storiesOf('Form', module)
         </div>
       </Form>
     </>
-  ));
+  ),
+};

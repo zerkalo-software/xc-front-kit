@@ -1,10 +1,7 @@
 /* eslint-disable import/no-unresolved */
-import React, { useState, ReactElement } from 'react';
-import { SingleDatePicker } from 'react-dates';
+import React, { ReactElement } from 'react';
 
-import 'react-dates/initialize';
-import 'react-dates/lib/css/_datepicker.css';
-import Select from '../../select/src';
+import Select from '@xcritical/select';
 
 import { IDictionary } from './interfaces';
 
@@ -38,20 +35,10 @@ export const BooleanSelector = (
 export const DateSelector = (
   value: any,
   onChange: (value: any) => void
-): ReactElement => {
-  const [focus, changeFocus] = useState(false);
-  const handleChangeFocus = (): void => {
-    changeFocus(!focus);
-  };
-
-  return (
-    <SingleDatePicker
-      id="date_input"
-      focused={focus}
-      date={value}
-      onDateChange={onChange}
-      onFocusChange={handleChangeFocus}
-      small
-    />
-  );
-};
+): ReactElement => (
+  <input
+    type="date"
+    value={value ?? ''}
+    onChange={(e) => onChange(e.target.value)}
+  />
+);

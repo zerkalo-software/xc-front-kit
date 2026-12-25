@@ -2,9 +2,9 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import React, { useState } from 'react';
 import { MdiReactIconComponentType } from 'mdi-react';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import styled, { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { NavLink, BrowserRouter, Switch, Route } from 'react-router-dom';
+import { NavLink, MemoryRouter, Routes, Route } from 'react-router-dom';
 
 import { IThemeNamespace } from '@xcritical/theme';
 
@@ -12,7 +12,7 @@ import Sidebar, { sidebarThemeNamespace } from '../src';
 
 import { routerConfig } from './routerConfig';
 
-export const GlobalStyle = createGlobalStyle`
+const GlobalStyle = createGlobalStyle`
   html,
   body {
     height: 100%;
@@ -114,7 +114,6 @@ const NavPanelLogo = styled.div`
 
 interface IRouterConfig {
   path: string;
-  exact: boolean;
   title: string;
   Icon: MdiReactIconComponentType;
 }
@@ -151,8 +150,8 @@ const NavPanel: React.FC = () => (
         </svg>
       </NavPanelLogo>
       <SidebarNavigate>
-        {routerConfig.map(({ path, exact, title, Icon }: IRouterConfig) => (
-          <NavLink to={path} exact={exact} key={path}>
+        {routerConfig.map(({ path, title, Icon }: IRouterConfig) => (
+          <NavLink to={path} end key={path}>
             <Icon />
             <span>{title}</span>
           </NavLink>
@@ -220,13 +219,60 @@ const props = {
   navComponent: <NavPanel />,
   withArrow: true,
   minWidth: 200,
-  defaultWidth: 300,
   maxWidth: 500,
 };
 
-storiesOf('Sidebar', module)
-  .add('Basic', () => (
-    <BrowserRouter>
+const Pages: React.FC = () => (
+  <Routes>
+    {routerConfig.map(({ path, component: Page }) => (
+      <Route key={path} path={path} element={<Page />} />
+    ))}
+  </Routes>
+);
+
+const SessionStorageSidebar: React.FC = () => {
+  const sSParams = sessionStorage.getItem('sidebar-params');
+  const [params, setParams] = useState(
+    sSParams
+      ? JSON.parse(sSParams)
+      : {
+          collapsed: false,
+          width: 300,
+        }
+  );
+
+  const onChangeState = (newParams) => {
+    sessionStorage.setItem('sidebar-params', JSON.stringify(newParams));
+    setParams(newParams);
+  };
+
+  return (
+    <MemoryRouter>
+      <GlobalStyle />
+      <Sidebar
+        {...props}
+        collapsed={params.collapsed}
+        width={params.width}
+        onChangeState={onChangeState}
+        theme={propsTheme}>
+        {list(100)}
+      </Sidebar>
+      <Pages />
+    </MemoryRouter>
+  );
+};
+
+const meta: Meta<typeof Sidebar> = {
+  component: Sidebar,
+};
+
+export default meta;
+type Story = StoryObj<typeof Sidebar>;
+
+export const Basic: Story = {
+  name: 'Basic',
+  render: () => (
+    <MemoryRouter>
       <GlobalStyle />
       <Sidebar
         {...props}
@@ -234,99 +280,66 @@ storiesOf('Sidebar', module)
         classNamePrefix="at-sidebar">
         {list(100)}
       </Sidebar>
-      <Switch>
-        {routerConfig.map(({ path, component, exact }: any) => (
-          <Route key={path} path={path} component={component} exact={exact} />
-        ))}
-      </Switch>
-    </BrowserRouter>
-  ))
-  .add('Only left panel', () => (
-    <BrowserRouter>
+      <Pages />
+    </MemoryRouter>
+  ),
+};
+
+export const OnlyLeftPanel: Story = {
+  name: 'Only left panel',
+  render: () => (
+    <MemoryRouter>
       <GlobalStyle />
       <Sidebar {...props} />
-      <Switch>
-        {routerConfig.map(({ path, component, exact }: any) => (
-          <Route key={path} path={path} component={component} exact={exact} />
-        ))}
-      </Switch>
-    </BrowserRouter>
-  ))
-  .add('Right position', () => (
+      <Pages />
+    </MemoryRouter>
+  ),
+};
+
+export const RightPosition: Story = {
+  name: 'Right position',
+  render: () => (
     <ThemeProvider theme={rightTheme}>
-      <BrowserRouter>
+      <MemoryRouter>
         <GlobalStyle />
         <Sidebar {...props} isRTL>
           {list(100)}
         </Sidebar>
-        <Switch>
-          {routerConfig.map(({ path, component, exact }: any) => (
-            <Route key={path} path={path} component={component} exact={exact} />
-          ))}
-        </Switch>
-      </BrowserRouter>
+        <Pages />
+      </MemoryRouter>
     </ThemeProvider>
-  ))
-  .add('With theme provider', () => (
+  ),
+};
+
+export const WithThemeProvider: Story = {
+  name: 'With theme provider',
+  render: () => (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <BrowserRouter>
+      <MemoryRouter>
         <Sidebar {...props}>{list(100)}</Sidebar>
-        <Switch>
-          {routerConfig.map(({ path, component, exact }: any) => (
-            <Route key={path} path={path} component={component} exact={exact} />
-          ))}
-        </Switch>
-      </BrowserRouter>
+        <Pages />
+      </MemoryRouter>
     </ThemeProvider>
-  ))
-  .add('Theme in props', () => (
+  ),
+};
+
+export const ThemeInProps: Story = {
+  name: 'Theme in props',
+  render: () => (
     <ThemeProvider theme={theme}>
       <GlobalStyle />
-      <BrowserRouter>
+      <MemoryRouter>
         <Sidebar {...props} theme={propsTheme}>
           {list(100)}
         </Sidebar>
-        <Switch>
-          {routerConfig.map(({ path, component, exact }: any) => (
-            <Route key={path} path={path} component={component} exact={exact} />
-          ))}
-        </Switch>
-      </BrowserRouter>
+        <Pages />
+      </MemoryRouter>
     </ThemeProvider>
-  ))
-  .add('With callback(save to sessionStorage)', () => {
-    const sSParams = sessionStorage.getItem('sidebar-params');
-    const [params, setParams] = useState(
-      sSParams
-        ? JSON.parse(sSParams)
-        : {
-            collapsed: false,
-            width: 300,
-          }
-    );
+  ),
+};
 
-    const onChangeState = (newParams) => {
-      sessionStorage.setItem('sidebar-params', JSON.stringify(newParams));
-      setParams(newParams);
-    };
-
-    return (
-      <BrowserRouter>
-        <GlobalStyle />
-        <Sidebar
-          {...props}
-          collapsed={params.collapsed}
-          width={params.width}
-          onChangeState={onChangeState}
-          theme={propsTheme}>
-          {list(100)}
-        </Sidebar>
-        <Switch>
-          {routerConfig.map(({ path, component, exact }: any) => (
-            <Route key={path} path={path} component={component} exact={exact} />
-          ))}
-        </Switch>
-      </BrowserRouter>
-    );
-  });
+export const WithCallback: Story = {
+  name: 'With callback(save to sessionStorage)',
+  render: () => <SessionStorageSidebar />,
+};

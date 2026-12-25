@@ -3,7 +3,7 @@
 /* eslint-disable react/destructuring-assignment */
 /* eslint-disable import/no-extraneous-dependencies */
 
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import React from 'react';
 import { Provider } from 'react-redux';
 import { createStore, combineReducers } from 'redux';
@@ -12,9 +12,8 @@ import { ThemeProvider } from 'styled-components';
 import { darken } from 'polished';
 
 import { IThemeNamespace, colors } from '@xcritical/theme';
-import { buttonThemeNamespace } from '@xcritical/button';
-import Select from '@xcritical/select/src';
-import { ButtonTheme } from '@xcritical/button/src/interfaces';
+import { buttonThemeNamespace, ButtonTheme } from '@xcritical/button';
+import Select from '@xcritical/select';
 
 import {
   filterReducer,
@@ -26,7 +25,7 @@ import {
 import { CompactFilterContainer, ExternalFilterContainer } from './pages';
 import { salesStatus, simpleData } from './data/simpleData';
 
-export const store = createStore(
+const store = createStore(
   combineReducers({ filter: filterReducer }),
   devToolsEnhancer({})
 );
@@ -102,50 +101,136 @@ const themeTwo: IThemeNamespace = {
   } as IFilterTheme,
 };
 
-const withProvider = (story) => <Provider store={store}>{story()}</Provider>;
+const SelectWithValidation = (
+  value: any,
+  onChange: (value: any) => void,
+  _condition?: string,
+  validationError?: string
+) => (
+  <>
+    <Select
+      options={salesStatus}
+      shouldFitContainer
+      onChange={onChange}
+      value={value}
+    />
+    {validationError && (
+      <div style={{ color: colors.DANGER }}>{validationError}</div>
+    )}
+  </>
+);
 
-storiesOf('Filter', module)
-  .addDecorator(withProvider)
-  .add('Simple Filter', () => <CompactFilterContainer />)
-  .add('With Theme', () => (
+const filtersWithValidation = simpleData.map((filter) => {
+  const generalMap = {
+    ...filter,
+    validate: (conditions) => {
+      const validationErrors = {};
+
+      conditions.forEach((condition) => {
+        if (!condition.value) {
+          validationErrors[condition.key] = 'Filed is required';
+        }
+      });
+
+      return validationErrors;
+    },
+  };
+
+  if (filter.field === 'status') {
+    generalMap.Element = SelectWithValidation;
+  }
+
+  return generalMap;
+});
+
+const meta: Meta<typeof CompactFilter> = {
+  component: CompactFilter,
+  decorators: [
+    (Story) => (
+      <Provider store={store}>
+        <Story />
+      </Provider>
+    ),
+  ],
+};
+
+export default meta;
+type Story = StoryObj<typeof CompactFilter>;
+
+export const SimpleFilter: Story = {
+  name: 'Simple Filter',
+  render: () => <CompactFilterContainer />,
+};
+
+export const WithTheme: Story = {
+  name: 'With Theme',
+  render: () => (
     <ThemeProvider theme={themeTwo}>
       <CompactFilterContainer />
     </ThemeProvider>
-  ))
-  .add('With Disabled', () => <CompactFilterContainer disabled />)
-  .add('With Prefix', () => (
+  ),
+};
+
+export const WithDisabled: Story = {
+  name: 'With Disabled',
+  render: () => <CompactFilterContainer disabled />,
+};
+
+export const WithPrefix: Story = {
+  name: 'With Prefix',
+  render: () => (
     <CompactFilter name="withPrefix" filters={[]} prefix={<div>Prefix</div>} />
-  ))
-  .add('With Postfix', () => (
+  ),
+};
+
+export const WithPostfix: Story = {
+  name: 'With Postfix',
+  render: () => (
     <CompactFilter
       name="withPostfix"
       filters={[]}
       postfix={<div>Postfix</div>}
     />
-  ))
-  .add('With Auto Select First Condition', () => (
+  ),
+};
+
+export const WithAutoSelectFirstCondition: Story = {
+  name: 'With Auto Select First Condition',
+  render: () => (
     <CompactFilter
       name="withAutoSelectFirstCondition"
       isAutoSelectFirstCondition
       filters={simpleData}
     />
-  ))
-  .add('With Auto Open Added Tag', () => (
+  ),
+};
+
+export const WithAutoOpenAddedTag: Story = {
+  name: 'With Auto Open Added Tag',
+  render: () => (
     <CompactFilter
       name="withAutoOpenAddedTag"
       isAutoOpenAddedTag
       filters={simpleData}
     />
-  ))
-  .add('With Auto Open Added Tag And Select First Condition', () => (
+  ),
+};
+
+export const WithAutoOpenAddedTagAndSelectFirstCondition: Story = {
+  name: 'With Auto Open Added Tag And Select First Condition',
+  render: () => (
     <CompactFilter
       isAutoOpenAddedTag
       isAutoSelectFirstCondition
       name="withAutoOpenAddedTagAndSelectFirstCondition"
       filters={simpleData}
     />
-  ))
-  .add('With Custom Names', () => (
+  ),
+};
+
+export const WithCustomNames: Story = {
+  name: 'With Custom Names',
+  render: () => (
     <CompactFilter
       name="withCustomNames"
       moreName="Add Field Name"
@@ -153,55 +238,22 @@ storiesOf('Filter', module)
       searchName="Start Search"
       filters={simpleData}
     />
-  ))
-  .add('With Validation', () => {
-    const SelectWithValidation = (
-      value: any,
-      onChange: (value: any) => void,
-      _condition?: string,
-      validationError?: string
-    ) => (
-      <>
-        <Select
-          options={salesStatus}
-          shouldFitContainer
-          onChange={onChange}
-          value={value}
-        />
-        {validationError && (
-          <div style={{ color: colors.DANGER }}>{validationError}</div>
-        )}
-      </>
-    );
+  ),
+};
 
-    const filtersWithValidation = simpleData.map((filter) => {
-      const generalMap = {
-        ...filter,
-        validate: (conditions) => {
-          const validationErrors = {};
+export const WithValidation: Story = {
+  name: 'With Validation',
+  render: () => (
+    <CompactFilter name="withValidation" filters={filtersWithValidation} />
+  ),
+};
 
-          conditions.forEach((condition) => {
-            if (!condition.value) {
-              validationErrors[condition.key] = 'Filed is required';
-            }
-          });
+export const WithHiddenTags: Story = {
+  name: 'With Hidden Tags',
+  render: () => <CompactFilterContainer isTagsVisible={false} />,
+};
 
-          return validationErrors;
-        },
-      };
-
-      if (filter.field === 'status') {
-        generalMap.Element = SelectWithValidation;
-      }
-
-      return generalMap;
-    });
-
-    return (
-      <CompactFilter name="withValidation" filters={filtersWithValidation} />
-    );
-  })
-  .add('With Hidden Tags', () => (
-    <CompactFilterContainer isTagsVisible={false} />
-  ))
-  .add('External Filter', () => <ExternalFilterContainer />);
+export const ExternalFilter: Story = {
+  name: 'External Filter',
+  render: () => <ExternalFilterContainer />,
+};

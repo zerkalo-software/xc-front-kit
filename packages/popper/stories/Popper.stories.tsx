@@ -2,7 +2,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import * as React from 'react';
 import styled from 'styled-components';
-import { storiesOf } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 
 // eslint-disable-next-line import/no-unresolved
 import Popper, { IRenderPopperProps } from '@xcritical/popper';
@@ -68,8 +68,16 @@ const ExampleAlignment: React.FC<Omit<IPopperProps, 'children'>> = (props) => (
   </Popper>
 );
 
-storiesOf('Popper', module)
-  .add('Fixed Position', () => (
+const meta: Meta<typeof Popper> = {
+  component: Popper,
+};
+
+export default meta;
+type Story = StoryObj<typeof Popper>;
+
+export const FixedPosition: Story = {
+  name: 'Fixed Position',
+  render: () => (
     <StyledRoot>
       <StyledRow>
         <ExampleAlignment autoFlip={false} position="left top" />
@@ -95,8 +103,12 @@ storiesOf('Popper', module)
         <ExampleAlignment autoFlip={false} position="bottom right" />
       </StyledRow>
     </StyledRoot>
-  ))
-  .add('Custom Flip', () => (
+  ),
+};
+
+export const CustomFlip: Story = {
+  name: 'Custom Flip',
+  render: () => (
     <div>
       <div
         style={{
@@ -122,4 +134,5 @@ storiesOf('Popper', module)
         </div>
       </div>
     </div>
-  ));
+  ),
+};
