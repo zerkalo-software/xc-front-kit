@@ -48,7 +48,7 @@ const Grid: React.FC<IGridProps> = ({
   };
 
   const observerRef: React.MutableRefObject<ResizeObserver | undefined> =
-    useRef();
+    useRef(undefined);
 
   useEffect(() => {
     if (shouldFitContainer) observerRef.current = createObserver();

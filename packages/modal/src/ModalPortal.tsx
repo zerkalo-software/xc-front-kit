@@ -32,6 +32,7 @@ export const ModalPortal: React.FC<IModalProps> = ({
   zIndex,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   if (!isOpen) {
     return null;
@@ -42,10 +43,12 @@ export const ModalPortal: React.FC<IModalProps> = ({
   return (
     <Portal
       className={classNamePrefix && `${classNamePrefix}__portal`}
+      data-testid={dataTestId && `${dataTestId}__portal`}
       id={name}
       zIndex="unset">
       <Blanket
         className={classNamePrefix && `${classNamePrefix}__blanket`}
+        data-testid={dataTestId && `${dataTestId}__blanket`}
         isTinted
         zIndex={zIndex}
         theme={modalBlanketTheme}
@@ -53,6 +56,7 @@ export const ModalPortal: React.FC<IModalProps> = ({
       />
       <ModalContent
         className={className}
+        data-testid={dataTestId}
         width={width}
         maxWidth={maxWidth}
         minWidth={minWidth}
@@ -62,9 +66,11 @@ export const ModalPortal: React.FC<IModalProps> = ({
         appearance={appearance}>
         <ModalHeaderWrapper
           className={classNamePrefix && `${classNamePrefix}__header-wrapper`}
+          data-testid={dataTestId && `${dataTestId}__header`}
           appearance={appearance}>
           <ModalHeader
             className={classNamePrefix && `${classNamePrefix}__header`}
+            data-testid={dataTestId && `${dataTestId}__title`}
             appearance={appearance}>
             {title}
           </ModalHeader>
@@ -72,6 +78,7 @@ export const ModalPortal: React.FC<IModalProps> = ({
             className={
               classNamePrefix && `${classNamePrefix}__icon-close-wrapper`
             }
+            data-testid={dataTestId && `${dataTestId}__close`}
             onClick={onModalCancel}
             appearance={appearance}>
             {iconClose || (
@@ -83,6 +90,7 @@ export const ModalPortal: React.FC<IModalProps> = ({
         </ModalHeaderWrapper>
         <ModalBody
           className={classNamePrefix && `${classNamePrefix}__body`}
+          data-testid={dataTestId && `${dataTestId}__body`}
           appearance={appearance}>
           {children}
         </ModalBody>

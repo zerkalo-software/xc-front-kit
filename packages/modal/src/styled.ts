@@ -1,14 +1,12 @@
 import styled from 'styled-components';
 
 import { getModalStyles } from './utils';
-import { IModalTheme } from './interfaces';
 
 interface IThemeProps {
   appearance: string;
 }
 
 interface IModalContent extends IThemeProps {
-  theme: IModalTheme;
   zIndex?: number | undefined;
   minWidth?: string;
   maxWidth?: string;

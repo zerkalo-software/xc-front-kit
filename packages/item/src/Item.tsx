@@ -24,6 +24,7 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
     onClick: propsOnClick,
     className,
     classNamePrefix,
+    'data-testid': dataTestId,
   }: IItemProps) => {
     const onClick = (event: Event): void => {
       if (!disabled && propsOnClick) {
@@ -34,6 +35,7 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
     return (
       <Root
         className={className}
+        data-testid={dataTestId}
         role={role}
         divided={divided}
         isHidden={hidden}
@@ -48,6 +50,7 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
         {!!prefix && (
           <Prefix
             className={classNamePrefix && `${classNamePrefix}__prefix`}
+            data-testid={dataTestId && `${dataTestId}__prefix`}
             isRTL={isRTL}
             appearance={appearance}
             baseAppearance={baseAppearance}>
@@ -56,10 +59,12 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
         )}
         <Wrapper
           className={classNamePrefix && `${classNamePrefix}__wrapper`}
+          data-testid={dataTestId && `${dataTestId}__wrapper`}
           appearance={appearance}
           baseAppearance={baseAppearance}>
           <ContentWrapper
             className={classNamePrefix && `${classNamePrefix}__content-wrapper`}
+            data-testid={dataTestId && `${dataTestId}__content-wrapper`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             isRTL={isRTL}
@@ -71,6 +76,7 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
         {!!postfix && (
           <Postfix
             className={classNamePrefix && `${classNamePrefix}__postfix`}
+            data-testid={dataTestId && `${dataTestId}__postfix`}
             isRTL={isRTL}
             appearance={appearance}
             baseAppearance={baseAppearance}>
@@ -82,4 +88,6 @@ export const PureItem: FunctionComponent<IItemProps> = memo(
   }
 );
 
-export const Item = withTheme(PureItem);
+export const Item: FunctionComponent<
+  Omit<IItemProps, 'theme'> & Partial<Pick<IItemProps, 'theme'>>
+> = withTheme(PureItem);

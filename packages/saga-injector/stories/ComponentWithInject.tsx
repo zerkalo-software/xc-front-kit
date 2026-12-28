@@ -35,9 +35,13 @@ function* watchers() {
   yield takeEvery(actions.getInfo.type, handlerLoadInfo);
 }
 
+interface IStateWithInfo {
+  info?: { user?: { name?: string } };
+}
+
 const YourComponent = () => {
   const dispatch = useDispatch();
-  const info = useSelector((state) => state.info?.user || {});
+  const info = useSelector((state: IStateWithInfo) => state.info?.user);
   const onClick = () => {
     dispatch(actions.getInfo());
   };
@@ -52,7 +56,7 @@ const YourComponent = () => {
         Simulate load info
       </button>
       <div>(Check console for saga logs)</div>
-      User name: {info.name}
+      User name: {info?.name}
     </div>
   );
 };

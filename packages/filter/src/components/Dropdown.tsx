@@ -19,6 +19,7 @@ export const Dropdown: React.FC<IDropdownProps> = ({
   onClose,
   classNamePrefix,
   className,
+  'data-testid': dataTestId,
 }) => {
   const popoverTheme: IThemeNamespace<IPopoverTheme> = useMemo(
     () => ({
@@ -34,8 +35,9 @@ export const Dropdown: React.FC<IDropdownProps> = ({
   const { dropdownBlanketZIndex } = filterTheme;
 
   return (
-    <DropdownRoot className={className}>
+    <DropdownRoot className={className} data-testid={dataTestId}>
       <Popover
+        data-testid={dataTestId && `${dataTestId}__popover`}
         preventOverflowViewport
         visible={isOpen}
         content={children}
@@ -45,7 +47,13 @@ export const Dropdown: React.FC<IDropdownProps> = ({
         className={classNamePrefix}>
         {target}
       </Popover>
-      {isOpen && <Blanket zIndex={dropdownBlanketZIndex} onClick={onClose} />}
+      {isOpen && (
+        <Blanket
+          data-testid={dataTestId && `${dataTestId}__blanket`}
+          zIndex={dropdownBlanketZIndex}
+          onClick={onClose}
+        />
+      )}
     </DropdownRoot>
   );
 };

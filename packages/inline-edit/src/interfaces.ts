@@ -26,6 +26,7 @@ export interface IReadViewProps<TValue> {
 }
 
 export interface ICommonProps {
+  'data-testid'?: string;
   appearance?: string;
   baseAppearance?: string;
   label?: string;

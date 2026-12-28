@@ -19,7 +19,7 @@ export const PureFormField = function <TProps>({
 }: FormFieldProps<TProps>): React.ReactElement<TProps> {
   const { className, ...$props } = props as any;
   const dispatch = useDispatch();
-  const { formName, namespace } = useContext(FormContext);
+  const { formName, namespace, formTestId } = useContext(FormContext);
 
   const $state = useForm(formName, namespace);
 
@@ -39,6 +39,13 @@ export const PureFormField = function <TProps>({
     namespace ? `-${namespace}` : ''
   }__${name} ${className ?? ''}`;
 
+  // radio buttons share one name, so their value makes the id unique
+  const fieldTestId =
+    $props.type === 'radio' ? `${name}-${$props.value}` : name;
+  const testIdProps = formTestId
+    ? { 'data-testid': `${formTestId}__${fieldTestId}` }
+    : {};
+
   const onChange = useCallback(
     (...args: any[]) => {
       dispatch(
@@ -56,6 +63,7 @@ export const PureFormField = function <TProps>({
   return (
     <Component
       className={$className}
+      {...testIdProps}
       {...$props}
       value={value}
       initialValue={initialValue}

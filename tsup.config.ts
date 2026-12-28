@@ -14,7 +14,7 @@ if (process.env.NODE_ENV === 'production') {
   )
 }
 
-export default (pkg) => defineConfig((options) => {
+export default (pkg: { module: string }) => defineConfig((options): Options[] => {
     const commonOptions: Partial<Options> = {
       entry: {
         'index': 'src/index.ts',
@@ -74,7 +74,7 @@ export default (pkg) => defineConfig((options) => {
         outDir: './dist/cjs/',
         outExtension: () => ({ js: '.cjs' }),
         minify: true,
-        onSuccess: () => {
+        onSuccess: async () => {
           writeCommonJSEntry()
         },
       },

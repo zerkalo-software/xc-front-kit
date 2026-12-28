@@ -31,6 +31,7 @@ export const Modal: React.FC<IModalProps> = ({
   appearance = 'default',
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const maxZIndex: number = useContext(MaxZIndexContext);
   const zIndex = useMemo(
@@ -48,6 +49,7 @@ export const Modal: React.FC<IModalProps> = ({
     <>
       <Blanket
         className={classNamePrefix && `${classNamePrefix}__blanket`}
+        data-testid={dataTestId && `${dataTestId}__blanket`}
         isTinted
         zIndex={zIndex}
         theme={modalBlanketTheme}
@@ -55,6 +57,7 @@ export const Modal: React.FC<IModalProps> = ({
       />
       <ModalContent
         className={className}
+        data-testid={dataTestId}
         zIndex={zIndex}
         width={width}
         maxWidth={maxWidth}
@@ -65,9 +68,11 @@ export const Modal: React.FC<IModalProps> = ({
         appearance={appearance}>
         <ModalHeaderWrapper
           className={classNamePrefix && `${classNamePrefix}__header-wrapper`}
+          data-testid={dataTestId && `${dataTestId}__header`}
           appearance={appearance}>
           <ModalHeader
             className={classNamePrefix && `${classNamePrefix}__header`}
+            data-testid={dataTestId && `${dataTestId}__title`}
             appearance={appearance}>
             {title}
           </ModalHeader>
@@ -75,6 +80,7 @@ export const Modal: React.FC<IModalProps> = ({
             className={
               classNamePrefix && `${classNamePrefix}__icon-wrapper-close`
             }
+            data-testid={dataTestId && `${dataTestId}__close`}
             onClick={onModalCancel}
             appearance={appearance}>
             {iconClose || (
@@ -86,6 +92,7 @@ export const Modal: React.FC<IModalProps> = ({
         </ModalHeaderWrapper>
         <ModalBody
           className={classNamePrefix && `${classNamePrefix}__body`}
+          data-testid={dataTestId && `${dataTestId}__body`}
           appearance={appearance}>
           {children}
         </ModalBody>

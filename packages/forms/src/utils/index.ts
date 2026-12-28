@@ -2,11 +2,8 @@ import { Reducer, Action, Store } from 'redux';
 import get from 'lodash.get';
 import { setIn } from 'utilitify';
 
-import { IFormAction } from '../actions';
-
 export const reducerDictionary =
-  ($reducer: Reducer, propName: string) =>
-  (state: Store, action: Action<IFormAction>) => {
+  ($reducer: Reducer, propName: string) => (state: Store, action: Action) => {
     const name = get(action, ['meta', propName]);
 
     if (!name) {

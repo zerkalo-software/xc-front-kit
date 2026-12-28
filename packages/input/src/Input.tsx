@@ -37,6 +37,7 @@ export const PureInput = React.forwardRef<HTMLInputElement, IInputProps>(
       onFocus,
       onBlur,
       showArrows = false,
+      'data-testid': dataTestId,
       ...rest
     },
     ref: React.MutableRefObject<HTMLInputElement>
@@ -108,6 +109,7 @@ export const PureInput = React.forwardRef<HTMLInputElement, IInputProps>(
         {!!prefix && (
           <Prefix
             className={classNamePrefix && `${classNamePrefix}__prefix`}
+            data-testid={dataTestId && `${dataTestId}__prefix`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             isRTL={isRTL}
@@ -116,6 +118,7 @@ export const PureInput = React.forwardRef<HTMLInputElement, IInputProps>(
           </Prefix>
         )}
         <StyledInput
+          data-testid={dataTestId}
           className={classNamePrefix && `${classNamePrefix}_styled`}
           appearance={appearance}
           baseAppearance={baseAppearance}
@@ -138,6 +141,7 @@ export const PureInput = React.forwardRef<HTMLInputElement, IInputProps>(
             className={
               classNamePrefix && `${classNamePrefix}__icon-wrapper-clear`
             }
+            data-testid={dataTestId && `${dataTestId}__clear`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             onClick={inputOnClear}
@@ -155,6 +159,7 @@ export const PureInput = React.forwardRef<HTMLInputElement, IInputProps>(
         {!!postfix && (
           <Postfix
             className={classNamePrefix && `${classNamePrefix}__postfix`}
+            data-testid={dataTestId && `${dataTestId}__postfix`}
             appearance={appearance}
             baseAppearance={baseAppearance}
             isRTL={isRTL}

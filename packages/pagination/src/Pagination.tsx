@@ -31,6 +31,7 @@ const PurePagination: React.FC<IPagination> = ({
   theme,
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const toPrevious = (availableVisibleRangeCenter: number): void => {
     const newCurrentPage = currentPage - visibleRange;
@@ -107,10 +108,11 @@ const PurePagination: React.FC<IPagination> = ({
   const paginationSelectTheme = getPaginationSelectTheme(theme);
 
   return (
-    <PaginationWrapper className={className}>
+    <PaginationWrapper className={className} data-testid={dataTestId}>
       {showTotals && (
         <Totals
           className={classNamePrefix && `${classNamePrefix}__totals`}
+          data-testid={dataTestId && `${dataTestId}__totals`}
           currentPage={currentPage}
           pageSize={pageSize}
           total={total}
@@ -119,12 +121,14 @@ const PurePagination: React.FC<IPagination> = ({
 
       <ButtonGroup
         className={classNamePrefix && `${classNamePrefix}__button-group`}
+        data-testid={dataTestId && `${dataTestId}__button-group`}
         theme={paginationButtonGroupTheme}>
         {needFirstPage && (
           <Button
             className={
               classNamePrefix && `${classNamePrefix}__button-${currentPage}`
             }
+            data-testid={dataTestId && `${dataTestId}__page-1`}
             classNamePrefix={classNamePrefix && `${classNamePrefix}-button`}
             theme={paginationButtonTheme}
             appearance="paginationButton"
@@ -138,6 +142,7 @@ const PurePagination: React.FC<IPagination> = ({
         {showPrevious && (
           <Button
             className={classNamePrefix && `${classNamePrefix}__button-previous`}
+            data-testid={dataTestId && `${dataTestId}__previous`}
             classNamePrefix={classNamePrefix && `${classNamePrefix}-button`}
             theme={paginationButtonTheme}
             appearance="paginationButton"
@@ -154,6 +159,7 @@ const PurePagination: React.FC<IPagination> = ({
                 classNamePrefix &&
                 `${classNamePrefix}__button-visible-page-${visiblePage}`
               }
+              data-testid={dataTestId && `${dataTestId}__page-${visiblePage}`}
               classNamePrefix={classNamePrefix && `${classNamePrefix}-button`}
               key={visiblePage}
               theme={paginationButtonTheme}
@@ -168,6 +174,7 @@ const PurePagination: React.FC<IPagination> = ({
         {showNext && (
           <Button
             className={className && `${className}__button-next`}
+            data-testid={dataTestId && `${dataTestId}__next`}
             classNamePrefix={classNamePrefix && `${classNamePrefix}-button`}
             theme={paginationButtonTheme}
             appearance="paginationButton"
@@ -184,6 +191,7 @@ const PurePagination: React.FC<IPagination> = ({
             className={
               classNamePrefix && `${classNamePrefix}__button-last-page`
             }
+            data-testid={dataTestId && `${dataTestId}__page-${totalPages}`}
             classNamePrefix={classNamePrefix && `${classNamePrefix}-button`}
             theme={paginationButtonTheme}
             appearance="paginationButton"
@@ -198,6 +206,7 @@ const PurePagination: React.FC<IPagination> = ({
       {showSizeChanger && (
         <Select
           className={classNamePrefix && `${classNamePrefix}__select`}
+          data-testid={dataTestId && `${dataTestId}__select`}
           classNamePrefix={classNamePrefix && `${classNamePrefix}-select`}
           theme={paginationSelectTheme}
           appearance="paginationSelect"
@@ -213,4 +222,4 @@ const PurePagination: React.FC<IPagination> = ({
   );
 };
 
-export const Pagination = withTheme(PurePagination);
+export const Pagination: React.FC<IPagination> = withTheme(PurePagination);

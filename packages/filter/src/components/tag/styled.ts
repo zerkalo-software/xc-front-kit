@@ -1,12 +1,14 @@
 import styled from 'styled-components';
 
+import { themeStyles } from '../styled/themeStyles';
+
 export const TagLabel = styled.label`
   padding-bottom: 5px;
   display: inline-block;
 `;
 
 export const TagConditions = styled.div`
-  ${({ theme }) => theme.tagConditions}
+  ${themeStyles('tagConditions')}
 `;
 
 export const TagConditionsWrapper = styled.div`

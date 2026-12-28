@@ -31,3 +31,8 @@ export const CustomTheme: Story = {
   parameters: {},
   render: () => <BasicBlanket blanketTheme={theme} />,
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <Blanket isTinted data-testid="blanket-example" />,
+};

@@ -12,11 +12,16 @@ export const HeaderWrapper: React.FC<IHeaderWrapper> = ({
   autoFitLastColumn,
   columnOrder,
   vcs,
+  dataTestId,
 }) => {
   const headerRef = useRef<HTMLTableSectionElement>(null);
 
   return (
-    <Header ref={headerRef} theme={theme} className="xcritical-grid__header">
+    <Header
+      ref={headerRef}
+      theme={theme}
+      className="xcritical-grid__header"
+      data-testid={dataTestId && `${dataTestId}__header`}>
       {table.getHeaderGroups().map((el) => (
         <HeaderRow
           key={el.id}
@@ -27,6 +32,7 @@ export const HeaderWrapper: React.FC<IHeaderWrapper> = ({
           shouldMovingColumns={shouldMovingColumns}
           columnOrder={columnOrder}
           vcs={vcs}
+          dataTestId={dataTestId}
         />
       ))}
     </Header>

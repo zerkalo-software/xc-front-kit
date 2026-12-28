@@ -110,3 +110,8 @@ export const CustomTheme: Story = {
     </ThemeProvider>
   ),
 };
+
+export const WithTestId: Story = {
+  name: 'With data-testid',
+  render: () => <Badge data-testid="badge-example">Badge</Badge>,
+};

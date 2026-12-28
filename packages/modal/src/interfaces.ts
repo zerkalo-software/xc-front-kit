@@ -6,20 +6,20 @@ import { ITheme, IThemeNamespace } from '@xcritical/theme';
 import { XCRITICAL_MODAL_OPEN, XCRITICAL_MODAL_CLOSE } from './consts';
 
 /* ACTIONS */
-export interface IModalOpen {
+export type IModalOpen = {
   type: typeof XCRITICAL_MODAL_OPEN;
   payload?: Record<string, any>;
   meta: {
     name: string;
   };
-}
+};
 
-export interface IModalClose {
+export type IModalClose = {
   type: typeof XCRITICAL_MODAL_CLOSE;
   meta: {
     name: string;
   };
-}
+};
 
 export type ModalActions = IModalOpen | IModalClose;
 
@@ -43,6 +43,7 @@ export interface IIconCloseProps {
 }
 export interface IModalOwnProps {
   name: string;
+  'data-testid'?: string;
   title: any;
   children: any;
   iconClose?: React.ReactElement<IIconCloseProps>;

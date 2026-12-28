@@ -22,6 +22,7 @@ const PureSwitch: React.FC<ISwitchProps> = ({
   baseAppearance = 'default',
   className,
   classNamePrefix,
+  'data-testid': dataTestId,
 }) => {
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -33,12 +34,14 @@ const PureSwitch: React.FC<ISwitchProps> = ({
   return (
     <SwitchLabel
       className={className}
+      data-testid={dataTestId}
       disabled={disabled}
       appearance={appearance}
       baseAppearance={baseAppearance}
       labelPosition={labelPosition}>
       <SwitchHiddenCheckbox
         className={classNamePrefix && `${classNamePrefix}__checkbox-hidden`}
+        data-testid={dataTestId && `${dataTestId}__input`}
         type="checkbox"
         id={id ?? name ?? ''}
         name={name ?? label ?? ''}
@@ -49,12 +52,14 @@ const PureSwitch: React.FC<ISwitchProps> = ({
 
       <SwitchContainer
         className={classNamePrefix && `${classNamePrefix}__container`}
+        data-testid={dataTestId && `${dataTestId}__container`}
         disabled={disabled}
         checked={checked}
         appearance={appearance}
         baseAppearance={baseAppearance}>
         <SwitchHandle
           className={classNamePrefix && `${classNamePrefix}__handle`}
+          data-testid={dataTestId && `${dataTestId}__handle`}
           checked={checked}
           appearance={appearance}
           baseAppearance={baseAppearance}
@@ -64,6 +69,7 @@ const PureSwitch: React.FC<ISwitchProps> = ({
       {label && (
         <SwitchLabelText
           className={classNamePrefix && `${classNamePrefix}__label-text`}
+          data-testid={dataTestId && `${dataTestId}__label`}
           labelPosition={labelPosition}
           appearance={appearance}
           baseAppearance={baseAppearance}>

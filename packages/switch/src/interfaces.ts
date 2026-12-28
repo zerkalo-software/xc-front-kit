@@ -25,6 +25,7 @@ export interface ISwitchStateProps {
 }
 
 export interface ISwitchProps extends ISwitchStyledProps, ISwitchStateProps {
+  'data-testid'?: string;
   onChange: (
     checked: boolean,
     event: React.ChangeEvent<HTMLInputElement>

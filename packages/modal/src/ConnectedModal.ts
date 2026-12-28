@@ -1,3 +1,4 @@
+import { FC } from 'react';
 import { connect } from 'react-redux';
 import { Dispatch } from 'redux';
 import { withTheme } from 'styled-components';
@@ -7,6 +8,7 @@ import { getModalByName } from './selectors';
 import {
   IStoreWithModal,
   IModalOwnProps,
+  IModalProps,
   IModalStoreProps,
   IModalDispatchProps,
   ModalActions,
@@ -37,7 +39,10 @@ const mapDispatchToProps = (
   },
 });
 
-export const ConnectedModal = connect(
+type ConnectedModalProps = IModalOwnProps &
+  Pick<IModalProps, 'className' | 'classNamePrefix'>;
+
+export const ConnectedModal: FC<ConnectedModalProps> = connect(
   mapStateToProps,
   mapDispatchToProps
 )(withTheme(Modal));

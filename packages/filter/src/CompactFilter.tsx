@@ -41,6 +41,7 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
   onResetFilters,
   onChangeFilters,
   onSearchInputChange,
+  'data-testid': dataTestId,
 }) => {
   const contextTheme = useContext(ThemeContext);
 
@@ -65,14 +66,19 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
 
   return (
     <ThemeProvider theme={filterTheme}>
-      <RootPanel className={className}>
+      <RootPanel className={className} data-testid={dataTestId}>
         <TopPanel>
-          {prefix && <Prefix>{prefix}</Prefix>}
+          {prefix && (
+            <Prefix data-testid={dataTestId && `${dataTestId}__prefix`}>
+              {prefix}
+            </Prefix>
+          )}
 
           {isSearchable ? (
             <SearchInputWrapper>
               <Input
                 className={`${classNamePrefix}__search-input`}
+                data-testid={dataTestId && `${dataTestId}__search-input`}
                 prefix={<Search />}
                 value={searchInput}
                 disabled={disabled}
@@ -88,6 +94,7 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
                 <Tag
                   className={`${classNamePrefix}__tag ${classNamePrefix}__tag--${filterId}`}
                   classNamePrefix={`${classNamePrefix}-tag`}
+                  data-testid={dataTestId && `${dataTestId}__tag-${filterId}`}
                   name={name}
                   key={filterId}
                   filters={filters}
@@ -106,6 +113,7 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
           <TopPanelButtons>
             <MoreFilterSelect
               className={`${classNamePrefix}__more ${classNamePrefix}-more`}
+              data-testid={dataTestId && `${dataTestId}__more`}
               classNamePrefix={classNamePrefix}
               filters={filters}
               selectedFilters={activeFilters}
@@ -118,6 +126,7 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
 
             <Button
               className={`${classNamePrefix}__reset`}
+              data-testid={dataTestId && `${dataTestId}__reset`}
               appearance="filters-reset"
               baseAppearance="link"
               disabled={disabled}
@@ -127,6 +136,7 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
 
             <Button
               className={`${classNamePrefix}__apply`}
+              data-testid={dataTestId && `${dataTestId}__apply`}
               appearance="filters-apply"
               baseAppearance="primary"
               disabled={disabled}
@@ -135,7 +145,11 @@ const PureCompactFilter: React.FC<IFilterComponentProps> = ({
             </Button>
           </TopPanelButtons>
 
-          {postfix && <Postfix>{postfix}</Postfix>}
+          {postfix && (
+            <Postfix data-testid={dataTestId && `${dataTestId}__postfix`}>
+              {postfix}
+            </Postfix>
+          )}
         </TopPanel>
       </RootPanel>
     </ThemeProvider>

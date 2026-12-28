@@ -17,6 +17,7 @@ export interface ISidebarTheme {
 export type SidebarTheme = IThemeNamespace<ISidebarTheme>;
 
 export interface ISidebarProps {
+  'data-testid'?: string;
   children?: ReactNode;
   navComponent?: ReactNode;
   arrowComponent?: ReactNode;

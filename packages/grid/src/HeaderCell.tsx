@@ -24,7 +24,9 @@ export const HeaderCellWrapper: React.FC<IHeaderCellWrapper> = ({
   autoFitLastColumn,
   shouldChangeColumnsWidth,
   shouldMovingColumns,
+  dataTestId,
 }) => {
+  const cellTestId = dataTestId && `${dataTestId}__header-${header.column.id}`;
   const { isFirstPinned, pinned, pinPagging } = getPinnedProps(header.column);
 
   const { attributes, isDragging, listeners, setNodeRef, transform } =
@@ -38,6 +40,7 @@ export const HeaderCellWrapper: React.FC<IHeaderCellWrapper> = ({
   return (
     <HeaderCell
       className="xcritical-grid__header-cell"
+      data-testid={cellTestId}
       colSpan={header.colSpan}
       data-header-id={header.column.id}
       data-header-index={header.index}
@@ -54,6 +57,7 @@ export const HeaderCellWrapper: React.FC<IHeaderCellWrapper> = ({
       $width={header.getSize()}
       isEmpty={false}>
       <HeaderCellContentWrapper
+        data-testid={cellTestId && `${cellTestId}__content`}
         theme={theme}
         center={false}
         canSort={header.column.getCanSort()}
@@ -71,13 +75,17 @@ export const HeaderCellWrapper: React.FC<IHeaderCellWrapper> = ({
         </SortIconWrapper>
       </HeaderCellContentWrapper>
       {$shouldMovingColumns && (
-        <DragAndDropButton {...listeners} {...attributes}>
+        <DragAndDropButton
+          data-testid={cellTestId && `${cellTestId}__drag`}
+          {...listeners}
+          {...attributes}>
           <DragDotsIcon />
         </DragAndDropButton>
       )}
 
       {shouldChangeColumnsWidth && (
         <RightBorder
+          data-testid={cellTestId && `${cellTestId}__resize`}
           theme={theme}
           className="xcritical-grid__header-cell-right-border"
           onDoubleClick={() => header.column.resetSize()}

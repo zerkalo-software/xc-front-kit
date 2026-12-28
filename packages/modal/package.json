@@ -34,10 +34,10 @@
   "homepage": "https://github.com/xcritical-software/xc-front-kit/tree/develop/packages/modal#readme",
   "private": false,
   "peerDependencies": {
-    "react": "^16.8.3",
-    "react-redux": "^7.0.2",
-    "redux": "^4.0.4",
-    "styled-components": "^6.1.8"
+    "react": "^18.3.0 || ^19.0.0",
+    "react-redux": "^9.0.0",
+    "redux": "^5.0.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "mdi-react": "^6.7.0"

@@ -5,6 +5,7 @@ import { ISelectBaseTheme, SelectProps } from '@xcritical/select';
 import { ButtonGroupTheme, ButtonTheme } from '@xcritical/button';
 
 export interface IPagination {
+  'data-testid'?: string;
   currentPage?: number;
   showSizeChanger?: boolean;
   showTotals?: boolean;
@@ -39,4 +40,5 @@ export interface ITotalsProps {
   pageSize: number;
   total: number;
   className?: string;
+  'data-testid'?: string;
 }

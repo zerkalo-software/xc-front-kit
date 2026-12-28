@@ -3,6 +3,8 @@ import { components, GroupBase, MultiValueRemoveProps } from 'react-select';
 
 import { Close } from '../Icons';
 
+import { getRemovePostfix, withTestId } from './withTestId';
+
 const MultiValueRemove = function <
   Option = unknown,
   IsMulti extends boolean = boolean,
@@ -23,4 +25,4 @@ const MultiValueRemove = function <
   );
 };
 
-export default MultiValueRemove;
+export default withTestId(MultiValueRemove, getRemovePostfix);

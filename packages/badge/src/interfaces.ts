@@ -7,6 +7,7 @@ export interface IBaseBadgeTheme extends ICSSProperties {
 export type BadgeTheme = ITheme<IBaseBadgeTheme>;
 
 export interface IThemeBadgeProps {
+  'data-testid'?: string;
   theme?: IThemeNamespace<BadgeTheme>;
   appearance?: string;
   baseAppearance?: string;

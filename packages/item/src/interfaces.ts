@@ -19,6 +19,7 @@ export interface IItemTheme extends ICSSProperties {
 export type ItemTheme = ITheme<IItemTheme>;
 
 export interface IItemProps {
+  'data-testid'?: string;
   divided?: boolean;
   children?: any;
   prefix?: any | any[];
@@ -41,6 +42,7 @@ export interface IItemProps {
 }
 
 export interface IItemGroupProps {
+  'data-testid'?: string;
   children?: any;
   divided?: boolean;
   appearance?: string;

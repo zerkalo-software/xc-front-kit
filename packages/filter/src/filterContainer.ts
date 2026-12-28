@@ -1,3 +1,4 @@
+import { FC } from 'react';
 import { Dispatch } from 'redux';
 import { connect } from 'react-redux';
 
@@ -83,7 +84,7 @@ const mergeProps = (
     ),
 });
 
-export const CompactFilter = connect(
+export const CompactFilter: FC<IFilterProps> = connect(
   mapStateToProps,
   mapDispatchToProps,
   mergeProps

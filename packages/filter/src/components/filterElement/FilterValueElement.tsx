@@ -14,6 +14,7 @@ export const FilterValueElement: React.FC<ISelectedFilterComponent> =
       onChange,
       tagConditionsRef,
       classNamePrefix,
+      'data-testid': dataTestId,
     }) =>
       currentFilter?.Element ? (
         currentFilter.Element(
@@ -26,6 +27,7 @@ export const FilterValueElement: React.FC<ISelectedFilterComponent> =
       ) : (
         <>
           <Input
+            data-testid={dataTestId && `${dataTestId}__input`}
             shouldFitContainer
             value={value || ''}
             disabled={!condition}
@@ -36,7 +38,8 @@ export const FilterValueElement: React.FC<ISelectedFilterComponent> =
             <ValidationError
               className={
                 classNamePrefix && `${classNamePrefix}__validation-error`
-              }>
+              }
+              data-testid={dataTestId && `${dataTestId}__validation-error`}>
               {validationError}
             </ValidationError>
           )}
